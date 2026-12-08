@@ -1,13 +1,15 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 > [!NOTE]
-> **Note:** As of Manifest V3, the `"webRequestBlocking"` permission is no longer available for most extensions. Consider `"declarativeNetRequest"`, which enables use the [declarativeNetRequest API](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest). Aside from `"webRequestBlocking"`, the webRequest API is unchanged and available for normal use. Policy installed extensions can continue to use `"webRequestBlocking"`.
+> **Note:** As of Manifest V3, the `"webRequestBlocking"` permission is no longer available for most extensions. Consider `"declarativeNetRequest"`, which enables use the [declarativeNetRequest API](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest.md.txt). Aside from `"webRequestBlocking"`, the webRequest API is unchanged and available for normal use. Policy installed extensions can continue to use `"webRequestBlocking"`.
 
 <br />
 
 ## Description
 
-Use the `chrome.webRequest` API to observe and analyze traffic and to intercept, block, or modify requests in-flight.
+Use the `browser.webRequest` API to observe and analyze traffic and to intercept, block, or modify requests in-flight.
 
 <br />
 
@@ -19,21 +21,23 @@ Use the `chrome.webRequest` API to observe and analyze traffic and to intercept,
 
 <br />
 
-You must declare the `"webRequest"` permission in the [extension manifest](https://developer.chrome.com/docs/extensions/reference/manifest) to use the web request
-API, along with the necessary [host permissions](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions). To intercept a sub-resource request, the
+You must declare the `"webRequest"` permission in the [extension manifest](https://developer.chrome.com/docs/extensions/reference/manifest.md.txt) to use the web request
+API, along with the necessary [host permissions](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions.md.txt). To intercept a sub-resource request, the
 extension must have access to both the requested URL and its initiator. For example:
 
-    {
-      "name": "My extension",
-      ...
-      "permissions": [
-        "webRequest"
-      ],
-      "host_permissions": [
-        "*://*.google.com/*"
-      ],
-      ...
-    }
+```json
+{
+  "name": "My extension",
+  ...
+  "permissions": [
+    "webRequest"
+  ],
+  "host_permissions": [
+    "*://*.google.com/*"
+  ],
+  ...
+}
+```
 
 `webRequestBlocking`
 
@@ -42,8 +46,8 @@ available to policy installed extensions.
 
 `webRequestAuthProvider`
 
-Required to use the [`onAuthRequired`](https://developer.chrome.com/docs/extensions/reference/api/webRequest#event-onAuthRequired) method. See
-[Handling authentication](https://developer.chrome.com/docs/extensions/reference/api/webRequest#handle-auth).
+Required to use the [`onAuthRequired`](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#event-onAuthRequired) method. See
+[Handling authentication](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#handle-auth).
 
 <br />
 
@@ -67,14 +71,14 @@ The event life cycle for successful requests is illustrated here, followed by ev
 
 `onBeforeSendHeaders` (optionally synchronous)
 :   Fires when a request is about to occur and the initial headers have been prepared. The event is
-    intended to allow extensions to add, modify, and delete request headers [(\*)](https://developer.chrome.com/docs/extensions/reference/api/webRequest#life_cycle_footnote). The
+    intended to allow extensions to add, modify, and delete request headers [(\*)](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#life_cycle_footnote). The
     `onBeforeSendHeaders` event is passed to all subscribers, so different subscribers may attempt to
-    modify the request; see the [Implementation details](https://developer.chrome.com/docs/extensions/reference/api/webRequest#implementation_details) section for how this is handled. This event
+    modify the request; see the [Implementation details](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#implementation_details) section for how this is handled. This event
     can be used to cancel the request.
 
 `onSendHeaders`
 :   Fires after all extensions have had a chance to modify the request headers, and presents the final
-    [(\*)](https://developer.chrome.com/docs/extensions/reference/api/webRequest#life_cycle_footnote) version. The event is triggered before the headers are sent to the network. This event is
+    [(\*)](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#life_cycle_footnote) version. The event is triggered before the headers are sent to the network. This event is
     informational and handled asynchronously. It does not allow modifying or cancelling the request.
 
 `onHeadersReceived` (optionally synchronous)
@@ -221,14 +225,18 @@ function](https://developer.chrome.com/docs/extensions/reference/api/events). In
 
 The three arguments to the web request API's `addListener()` have the following definitions:
 
-    var callback = function(details) {...};
-    var filter = {...};
-    var opt_extraInfoSpec = [...];
+```javascript
+var callback = function(details) {...};
+var filter = {...};
+var opt_extraInfoSpec = [...];
+```
 
 Here's an example of listening for the `onBeforeRequest` event:
 
-    browser.webRequest.onBeforeRequest.addListener(
-        callback, filter, opt_extraInfoSpec);
+```javascript
+browser.webRequest.onBeforeRequest.addListener(
+    callback, filter, opt_extraInfoSpec);
+```
 
 Each `addListener()` call takes a mandatory callback function as the first parameter. This callback
 function is passed a dictionary containing information about the current URL request. The
@@ -238,25 +246,25 @@ information in this dictionary depends on the specific event type as well as the
 If the optional `opt_extraInfoSpec` array contains the string `'blocking'` (only allowed for
 specific events), the callback function is handled synchronously. That means that the request is
 blocked until the callback function returns. In this case, the callback can return a
-[`webRequest.BlockingResponse`](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-BlockingResponse) that determines the further life cycle of the request. Depending
+[`webRequest.BlockingResponse`](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-BlockingResponse) that determines the further life cycle of the request. Depending
 on the context, this response allows canceling or redirecting a request (`onBeforeRequest`),
 canceling a request or modifying headers (`onBeforeSendHeaders`, `onHeadersReceived`), and
 canceling a request or providing authentication credentials (`onAuthRequired`).
 
 If the optional `opt_extraInfoSpec` array contains the string `'asyncBlocking'` instead (only
-allowed for `onAuthRequired`), the extension can generate the [`webRequest.BlockingResponse`](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-BlockingResponse)
+allowed for `onAuthRequired`), the extension can generate the [`webRequest.BlockingResponse`](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-BlockingResponse)
 asynchronously.
 
-The [`webRequest.RequestFilter`](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-RequestFilter) `filter` allows limiting the requests for which events are
+The [`webRequest.RequestFilter`](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-RequestFilter) `filter` allows limiting the requests for which events are
 triggered in various dimensions:
 
 URLs
-:   [URL patterns](https://developer.chrome.com/docs/extensions/develop/concepts/match-patterns) such as `*://www.google.com/foo*bar`.
+:   [URL patterns](https://developer.chrome.com/docs/extensions/develop/concepts/match-patterns.md.txt) such as `*://www.google.com/foo*bar`.
 
 Types
 :   Request types such as `main_frame` (a document that is loaded for a top-level frame), `sub_frame` (a
     document that is loaded for an embedded frame), and `image` (an image on a web site). See
-    [`webRequest.RequestFilter`](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-RequestFilter).
+    [`webRequest.RequestFilter`](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-RequestFilter).
 
 Tab ID
 :   The identifier for one tab.
@@ -273,43 +281,49 @@ if explicitly requested.
 To handle requests for HTTP authentication, add the `"webRequestAuthProvider"`
 permission to your manifest file:
 
-    {
-      "permissions": [
-        "webRequest",
-        "webRequestAuthProvider"
-      ]
-    }
+```json
+{
+  "permissions": [
+    "webRequest",
+    "webRequestAuthProvider"
+  ]
+}
+```
 
 Note that this permission is not required for a policy installed extension with
 the `"webRequestBlocking"` permission.
 
 To provide credentials synchronously:
 
-    browser.webRequest.onAuthRequired.addListener((details) => {
-        return {
-          authCredentials: {
-            username: 'guest',
-            password: 'guest'
-          }
-        };
-      },
-      { urls: ['https://httpbin.org/basic-auth/guest/guest'] },
-      ['blocking']
-    );
+```javascript
+browser.webRequest.onAuthRequired.addListener((details) => {
+    return {
+      authCredentials: {
+        username: 'guest',
+        password: 'guest'
+      }
+    };
+  },
+  { urls: ['https://httpbin.org/basic-auth/guest/guest'] },
+  ['blocking']
+);
+```
 
 To provide credentials asynchronously:
 
-    browser.webRequest.onAuthRequired.addListener((details, callback) => {
-        callback({
-          authCredentials: {
-            username: 'guest',
-            password: 'guest'
-          }
-        });
-      },
-      { urls: ['https://httpbin.org/basic-auth/guest/guest'] },
-      ['asyncBlocking']
-    );
+```javascript
+browser.webRequest.onAuthRequired.addListener((details, callback) => {
+    callback({
+      authCredentials: {
+        username: 'guest',
+        password: 'guest'
+      }
+    });
+  },
+  { urls: ['https://httpbin.org/basic-auth/guest/guest'] },
+  ['asyncBlocking']
+);
+```
 
 ### Implementation details
 
@@ -358,13 +372,15 @@ console, and the handler is ignored for that request.
 
 The following example illustrates how to block all requests to `www.evil.com`:
 
-    browser.webRequest.onBeforeRequest.addListener(
-      function(details) {
-        return {cancel: details.url.indexOf("://www.evil.com/") != -1};
-      },
-      {urls: ["<all_urls>"]},
-      ["blocking"]
-    );
+```javascript
+browser.webRequest.onBeforeRequest.addListener(
+  function(details) {
+    return {cancel: details.url.indexOf("://www.evil.com/") != -1};
+  },
+  {urls: ["<all_urls>"]},
+  ["blocking"]
+);
+```
 
 As this function uses a blocking event handler, it requires the `"webRequest"` as well as the
 `"webRequestBlocking"` permission in the manifest file.
@@ -372,27 +388,31 @@ As this function uses a blocking event handler, it requires the `"webRequest"` a
 The following example achieves the same goal in a more efficient way because requests that are not
 targeted to `www.evil.com` do not need to be passed to the extension:
 
-    browser.webRequest.onBeforeRequest.addListener(
-      function(details) { return {cancel: true}; },
-      {urls: ["*://www.evil.com/*"]},
-      ["blocking"]
-    );
+```javascript
+browser.webRequest.onBeforeRequest.addListener(
+  function(details) { return {cancel: true}; },
+  {urls: ["*://www.evil.com/*"]},
+  ["blocking"]
+);
+```
 
 The following example illustrates how to delete the User-Agent header from all requests:
 
-    browser.webRequest.onBeforeSendHeaders.addListener(
-      function(details) {
-        for (var i = 0; i < details.requestHeaders.length; ++i) {
-          if (details.requestHeaders[i].name === 'User-Agent') {
-            details.requestHeaders.splice(i, 1);
-            break;
-          }
-        }
-        return {requestHeaders: details.requestHeaders};
-      },
-      {urls: ["<all_urls>"]},
-      ["blocking", "requestHeaders"]
-    );
+```javascript
+browser.webRequest.onBeforeSendHeaders.addListener(
+  function(details) {
+    for (var i = 0; i < details.requestHeaders.length; ++i) {
+      if (details.requestHeaders[i].name === 'User-Agent') {
+        details.requestHeaders.splice(i, 1);
+        break;
+      }
+    }
+    return {requestHeaders: details.requestHeaders};
+  },
+  {urls: ["<all_urls>"]},
+  ["blocking", "requestHeaders"]
+);
+```
 
 To try the `browser.webRequest` API,
 install the [webRequest sample](https://github.com/GoogleChrome/chrome-extensions-samples/tree/main/api-samples/webRequest/) from the [chrome-extension-samples](https://github.com/GoogleChrome/chrome-extensions-samples)
@@ -419,10 +439,10 @@ Returns value for event handlers that have the 'blocking' extraInfoSpec applied.
 - redirectUrl string optional
 
   Only used as a response to the onBeforeRequest and onHeadersReceived events. If set, the original request is prevented from being sent/completed and is instead redirected to the given URL. Redirections to non-HTTP schemes such as `data:` are allowed. Redirects initiated by a redirect action use the original request method for the redirect, with one exception: If the redirect is initiated at the onHeadersReceived stage, then the redirect will be issued using the GET method. Redirects from URLs with `ws://` and `wss://` schemes are **ignored**.
-- requestHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-HttpHeaders) optional
+- requestHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-HttpHeaders) optional
 
   Only used as a response to the onBeforeSendHeaders event. If set, the request is made with these request headers instead.
-- responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-HttpHeaders) optional
+- responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-HttpHeaders) optional
 
   Only used as a response to the onHeadersReceived event. If set, the server is assumed to have responded with these response headers instead. Only return `responseHeaders` if you really want to modify the headers in order to limit the number of conflicts (only one extension may modify `responseHeaders` for each request).
 
@@ -605,7 +625,7 @@ An object describing filters to apply to webRequest events.
 #### Properties
 
 - tabId number optional
-- types [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-ResourceType)\[\] optional
+- types [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-ResourceType)\[\] optional
 
   A list of request types. Requests that cannot match any of the types will be filtered out.
 - urls string\[\]
@@ -738,7 +758,7 @@ Fired when an extension's proposed modification to a network request is ignored.
   <br />
 
   - details object
-    - action [IgnoredActionType](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-IgnoredActionType)
+    - action [IgnoredActionType](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-IgnoredActionType)
 
       The proposed action which was ignored.
     - requestId string
@@ -814,7 +834,7 @@ Fired when an authentication failure is received. The listener has three options
     - requestId string
 
       The ID of the request. Request IDs are unique within a browser session. As a result, they could be used to relate different events of the same request.
-    - responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-HttpHeaders) optional
+    - responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-HttpHeaders) optional
 
       The HTTP response headers that were received along with this response.
     - scheme string
@@ -833,7 +853,7 @@ Fired when an authentication failure is received. The listener has three options
     - timeStamp number
 
       The time when this signal is triggered, in milliseconds since the epoch.
-    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-ResourceType)
+    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-ResourceType)
 
       How the requested resource will be used.
     - url string
@@ -849,12 +869,12 @@ Fired when an authentication failure is received. The listener has three options
 
     <br />
 
-    - response [BlockingResponse](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-BlockingResponse)
-  - returns[BlockingResponse](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-BlockingResponse) \| undefined
+    - response [BlockingResponse](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-BlockingResponse)
+  - returns[BlockingResponse](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-BlockingResponse) \| undefined
 
     If "blocking" is specified in the "extraInfoSpec" parameter, the event listener should return an object of this type.
-- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-RequestFilter)
-- extraInfoSpec [OnAuthRequiredOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-OnAuthRequiredOptions)\[\] optional
+- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-RequestFilter)
+- extraInfoSpec [OnAuthRequiredOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-OnAuthRequiredOptions)\[\] optional
 
 ### onBeforeRedirect
 
@@ -923,7 +943,7 @@ Fired when a server-initiated redirect is about to occur.
     - requestId string
 
       The ID of the request. Request IDs are unique within a browser session. As a result, they could be used to relate different events of the same request.
-    - responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-HttpHeaders) optional
+    - responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-HttpHeaders) optional
 
       The HTTP response headers that were received along with this redirect.
     - statusCode number
@@ -938,12 +958,12 @@ Fired when a server-initiated redirect is about to occur.
     - timeStamp number
 
       The time when this signal is triggered, in milliseconds since the epoch.
-    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-ResourceType)
+    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-ResourceType)
 
       How the requested resource will be used.
     - url string
-- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-RequestFilter)
-- extraInfoSpec [OnBeforeRedirectOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-OnBeforeRedirectOptions)\[\] optional
+- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-RequestFilter)
+- extraInfoSpec [OnBeforeRedirectOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-OnBeforeRedirectOptions)\[\] optional
 
 ### onBeforeRequest
 
@@ -1009,7 +1029,7 @@ Fired when a request is about to occur.
       - formData object optional
 
         If the request method is POST and the body is a sequence of key-value pairs encoded in UTF8, encoded as either multipart/form-data, or application/x-www-form-urlencoded, this dictionary is present and for each key contains the list of all values for that key. If the data is of another media type, or if it is malformed, the dictionary is not present. An example value of this dictionary is {'key': \['value1', 'value2'\]}.
-      - raw [UploadData](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-UploadData)\[\] optional
+      - raw [UploadData](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-UploadData)\[\] optional
 
         If the request method is PUT or POST, and the body is not already parsed in formData, then the unparsed request body elements are contained in this array.
     - requestId string
@@ -1021,15 +1041,15 @@ Fired when a request is about to occur.
     - timeStamp number
 
       The time when this signal is triggered, in milliseconds since the epoch.
-    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-ResourceType)
+    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-ResourceType)
 
       How the requested resource will be used.
     - url string
-  - returns[BlockingResponse](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-BlockingResponse) \| undefined
+  - returns[BlockingResponse](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-BlockingResponse) \| undefined
 
     If "blocking" is specified in the "extraInfoSpec" parameter, the event listener should return an object of this type.
-- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-RequestFilter)
-- extraInfoSpec [OnBeforeRequestOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-OnBeforeRequestOptions)\[\] optional
+- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-RequestFilter)
+- extraInfoSpec [OnBeforeRequestOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-OnBeforeRequestOptions)\[\] optional
 
 ### onBeforeSendHeaders
 
@@ -1086,7 +1106,7 @@ Fired before sending an HTTP request, once the request headers are available. Th
     - parentFrameId number
 
       ID of frame that wraps the frame which sent the request. Set to -1 if no parent frame exists.
-    - requestHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-HttpHeaders) optional
+    - requestHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-HttpHeaders) optional
 
       The HTTP request headers that are going to be sent out with this request.
     - requestId string
@@ -1098,15 +1118,15 @@ Fired before sending an HTTP request, once the request headers are available. Th
     - timeStamp number
 
       The time when this signal is triggered, in milliseconds since the epoch.
-    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-ResourceType)
+    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-ResourceType)
 
       How the requested resource will be used.
     - url string
-  - returns[BlockingResponse](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-BlockingResponse) \| undefined
+  - returns[BlockingResponse](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-BlockingResponse) \| undefined
 
     If "blocking" is specified in the "extraInfoSpec" parameter, the event listener should return an object of this type.
-- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-RequestFilter)
-- extraInfoSpec [OnBeforeSendHeadersOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-OnBeforeSendHeadersOptions)\[\] optional
+- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-RequestFilter)
+- extraInfoSpec [OnBeforeSendHeadersOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-OnBeforeSendHeadersOptions)\[\] optional
 
 ### onCompleted
 
@@ -1172,7 +1192,7 @@ Fired when a request is completed.
     - requestId string
 
       The ID of the request. Request IDs are unique within a browser session. As a result, they could be used to relate different events of the same request.
-    - responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-HttpHeaders) optional
+    - responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-HttpHeaders) optional
 
       The HTTP response headers that were received along with this response.
     - statusCode number
@@ -1187,12 +1207,12 @@ Fired when a request is completed.
     - timeStamp number
 
       The time when this signal is triggered, in milliseconds since the epoch.
-    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-ResourceType)
+    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-ResourceType)
 
       How the requested resource will be used.
     - url string
-- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-RequestFilter)
-- extraInfoSpec [OnCompletedOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-OnCompletedOptions)\[\] optional
+- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-RequestFilter)
+- extraInfoSpec [OnCompletedOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-OnCompletedOptions)\[\] optional
 
 ### onErrorOccurred
 
@@ -1267,12 +1287,12 @@ Fired when an error occurs.
     - timeStamp number
 
       The time when this signal is triggered, in milliseconds since the epoch.
-    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-ResourceType)
+    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-ResourceType)
 
       How the requested resource will be used.
     - url string
-- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-RequestFilter)
-- extraInfoSpec [OnErrorOccurredOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-OnErrorOccurredOptions)\[\] optional
+- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-RequestFilter)
+- extraInfoSpec [OnErrorOccurredOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-OnErrorOccurredOptions)\[\] optional
 
 ### onHeadersReceived
 
@@ -1332,10 +1352,10 @@ Fired when HTTP response headers of a request have been received.
     - requestId string
 
       The ID of the request. Request IDs are unique within a browser session. As a result, they could be used to relate different events of the same request.
-    - responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-HttpHeaders) optional
+    - responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-HttpHeaders) optional
 
       The HTTP response headers that have been received with this response.
-    - securityInfo [SecurityInfo](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-SecurityInfo) optional
+    - securityInfo [SecurityInfo](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-SecurityInfo) optional
       Chrome 144+ browser.\* since Chrome 148
 
       Information about the TLS/QUIC connection used for the underlying connection. Only provided if `securityInfo` is specified in the `extraInfoSpec` parameter.
@@ -1352,15 +1372,15 @@ Fired when HTTP response headers of a request have been received.
     - timeStamp number
 
       The time when this signal is triggered, in milliseconds since the epoch.
-    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-ResourceType)
+    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-ResourceType)
 
       How the requested resource will be used.
     - url string
-  - returns[BlockingResponse](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-BlockingResponse) \| undefined
+  - returns[BlockingResponse](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-BlockingResponse) \| undefined
 
     If "blocking" is specified in the "extraInfoSpec" parameter, the event listener should return an object of this type.
-- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-RequestFilter)
-- extraInfoSpec [OnHeadersReceivedOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-OnHeadersReceivedOptions)\[\] optional
+- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-RequestFilter)
+- extraInfoSpec [OnHeadersReceivedOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-OnHeadersReceivedOptions)\[\] optional
 
 ### onResponseStarted
 
@@ -1426,7 +1446,7 @@ Fired when the first byte of the response body is received. For HTTP requests, t
     - requestId string
 
       The ID of the request. Request IDs are unique within a browser session. As a result, they could be used to relate different events of the same request.
-    - responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-HttpHeaders) optional
+    - responseHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-HttpHeaders) optional
 
       The HTTP response headers that were received along with this response.
     - statusCode number
@@ -1441,12 +1461,12 @@ Fired when the first byte of the response body is received. For HTTP requests, t
     - timeStamp number
 
       The time when this signal is triggered, in milliseconds since the epoch.
-    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-ResourceType)
+    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-ResourceType)
 
       How the requested resource will be used.
     - url string
-- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-RequestFilter)
-- extraInfoSpec [OnResponseStartedOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-OnResponseStartedOptions)\[\] optional
+- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-RequestFilter)
+- extraInfoSpec [OnResponseStartedOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-OnResponseStartedOptions)\[\] optional
 
 ### onSendHeaders
 
@@ -1503,7 +1523,7 @@ Fired just before a request is going to be sent to the server (modifications of 
     - parentFrameId number
 
       ID of frame that wraps the frame which sent the request. Set to -1 if no parent frame exists.
-    - requestHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-HttpHeaders) optional
+    - requestHeaders [HttpHeaders](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-HttpHeaders) optional
 
       The HTTP request headers that have been sent out with this request.
     - requestId string
@@ -1515,11 +1535,11 @@ Fired just before a request is going to be sent to the server (modifications of 
     - timeStamp number
 
       The time when this signal is triggered, in milliseconds since the epoch.
-    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-ResourceType)
+    - type [ResourceType](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-ResourceType)
 
       How the requested resource will be used.
     - url string
-- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-RequestFilter)
-- extraInfoSpec [OnSendHeadersOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest#type-OnSendHeadersOptions)\[\] optional
+- filter [RequestFilter](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-RequestFilter)
+- extraInfoSpec [OnSendHeadersOptions](https://developer.chrome.com/docs/extensions/reference/api/webRequest.md.txt#type-OnSendHeadersOptions)\[\] optional
 
 <br />

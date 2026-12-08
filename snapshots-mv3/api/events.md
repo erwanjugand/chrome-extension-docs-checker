@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-The `chrome.events` namespace contains common types used by APIs dispatching events to notify you when something interesting happens.
+The `browser.events` namespace contains common types used by APIs dispatching events to notify you when something interesting happens.
 
 <br />
 
@@ -19,17 +21,19 @@ The `chrome.events` namespace contains common types used by APIs dispatching eve
 An `Event` is an object that lets you be notified when something interesting happens. Here's an
 example of using the `browser.alarms.onAlarm` event to be notified whenever an alarm has elapsed:
 
-    browser.alarms.onAlarm.addListener((alarm) => {
-      appendToLog(`alarms.onAlarm -- name: ${alarm.name}, scheduledTime: ${alarm.scheduledTime}`);
-    });
+```javascript
+browser.alarms.onAlarm.addListener((alarm) => {
+  appendToLog(`alarms.onAlarm -- name: ${alarm.name}, scheduledTime: ${alarm.scheduledTime}`);
+});
+```
 
 As the example shows, you register for notification using `addListener()`. The argument to
 `addListener()` is always a function that you define to handle the event, but the parameters to the
-function depend on which event you're handling. Checking the documentation for [`alarms.onAlarm`](https://developer.chrome.com/docs/extensions/reference/api/alarms#event-onAlarm),
-you can see that the function has a single parameter: an [`alarms.Alarm`](https://developer.chrome.com/docs/extensions/reference/api/alarms#type-Alarm) object that has details
+function depend on which event you're handling. Checking the documentation for [`alarms.onAlarm`](https://developer.chrome.com/docs/extensions/reference/api/alarms.md.txt#event-onAlarm),
+you can see that the function has a single parameter: an [`alarms.Alarm`](https://developer.chrome.com/docs/extensions/reference/api/alarms.md.txt#type-Alarm) object that has details
 about the elapsed alarm.
 
-Example APIs using Events: [alarms](https://developer.chrome.com/docs/extensions/reference/api/alarms), [i18n](https://developer.chrome.com/docs/extensions/reference/api/i18n), [identity](https://developer.chrome.com/docs/extensions/reference/api/identity), [runtime](https://developer.chrome.com/docs/extensions/reference/api/runtime). Most [chrome
+Example APIs using Events: [alarms](https://developer.chrome.com/docs/extensions/reference/api/alarms.md.txt), [i18n](https://developer.chrome.com/docs/extensions/reference/api/i18n.md.txt), [identity](https://developer.chrome.com/docs/extensions/reference/api/identity.md.txt), [runtime](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt). Most [chrome
 APIs](https://developer.chrome.com/docs/extensions/reference/api) do.
 
 ### Declarative Event Handlers
@@ -39,17 +43,19 @@ and actions. Conditions are evaluated in the browser rather than the JavaScript 
 roundtrip latencies and allows for very high efficiency.
 
 Declarative event handlers are used for example in the
-[Declarative Content API](https://developer.chrome.com/docs/extensions/reference/api/declarativeContent). This page describes the underlying concepts of all declarative event
+[Declarative Content API](https://developer.chrome.com/docs/extensions/reference/api/declarativeContent.md.txt). This page describes the underlying concepts of all declarative event
 handlers.
 
 #### Rules
 
 The simplest possible rule consists of one or more conditions and one or more actions:
 
-    const rule = {
-      conditions: [ /* my conditions */ ],
-      actions: [ /* my actions */ ]
-    };
+```javascript
+const rule = {
+  conditions: [ /* my conditions */ ],
+  actions: [ /* my actions */ ]
+};
+```
 
 If any of the conditions is fulfilled, all actions are executed.
 
@@ -58,46 +64,52 @@ unregistering previously registered rules, and a priority to define precedences 
 Priorities are only considered if rules conflict each other or need to be executed in a specific
 order. Actions are executed in descending order of the priority of their rules.
 
-    const rule = {
-      id: "my rule",  // optional, will be generated if not set.
-      priority: 100,  // optional, defaults to 100.
-      conditions: [ /* my conditions */ ],
-      actions: [ /* my actions */ ]
-    };
+```javascript
+const rule = {
+  id: "my rule",  // optional, will be generated if not set.
+  priority: 100,  // optional, defaults to 100.
+  conditions: [ /* my conditions */ ],
+  actions: [ /* my actions */ ]
+};
+```
 
 #### Event objects
 
 Event objects may support rules. These event objects don't call a callback function when
 events happen but test whether any registered rule has at least one fulfilled condition and execute
 the actions associated with this rule. Event objects supporting the declarative API have three
-relevant methods: [`events.Event.addRules()`](https://developer.chrome.com/docs/extensions/reference/api/events#method-Event-addRules), [`events.Event.removeRules()`](https://developer.chrome.com/docs/extensions/reference/api/events#method-Event-removeRules), and
-[`events.Event.getRules()`](https://developer.chrome.com/docs/extensions/reference/api/events#method-Event-getRules).
+relevant methods: [`events.Event.addRules()`](https://developer.chrome.com/docs/extensions/reference/api/events.md.txt#method-Event-addRules), [`events.Event.removeRules()`](https://developer.chrome.com/docs/extensions/reference/api/events.md.txt#method-Event-removeRules), and
+[`events.Event.getRules()`](https://developer.chrome.com/docs/extensions/reference/api/events.md.txt#method-Event-getRules).
 
 #### Add rules
 
 To add rules call the `addRules()` function of the event object. It takes an array of rule instances
 as its first parameter and a callback function that is called on completion.
 
-    const rule_list = [rule1, rule2, ...];
-    addRules(rule_list, (details) => {...});
+```javascript
+const rule_list = [rule1, rule2, ...];
+addRules(rule_list, (details) => {...});
+```
 
 If the rules were inserted successfully, the `details` parameter contains an array of inserted rules
 appearing in the same order as in the passed `rule_list` where the optional parameters `id` and
 `priority` were filled with the generated values. If any rule is invalid, for example, because it contained
-an invalid condition or action, none of the rules are added and the [runtime.lastError](https://developer.chrome.com/docs/extensions/reference/api/runtime#property-lastError) variable
+an invalid condition or action, none of the rules are added and the [runtime.lastError](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#property-lastError) variable
 is set when the callback function is called. Each rule in `rule_list` must contain a unique
 identifier that is not already used by another rule or an empty identifier.
 
 > [!NOTE]
-> **Note:** Rules are persistent across browsing sessions. Therefore, you should install rules during extension installation time using the [`runtime.onInstalled`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onInstalled) event. Note that this event is also triggered when an extension is updated. Therefore, you should first clear previously installed rules and then register new rules.
+> **Note:** Rules are persistent across browsing sessions. Therefore, you should install rules during extension installation time using the [`runtime.onInstalled`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onInstalled) event. Note that this event is also triggered when an extension is updated. Therefore, you should first clear previously installed rules and then register new rules.
 
 #### Remove rules
 
 To remove rules call the `removeRules()` function. It accepts an optional array of rule identifiers
 as its first parameter and a callback function as its second parameter.
 
-    const rule_ids = ["id1", "id2", ...];
-    removeRules(rule_ids, () => {...});
+```javascript
+const rule_ids = ["id1", "id2", ...];
+removeRules(rule_ids, () => {...});
+```
 
 If `rule_ids` is an array of identifiers, all rules having identifiers listed in the array are
 removed. If `rule_ids` lists an identifier, that is unknown, this identifier is silently ignored. If
@@ -109,8 +121,10 @@ function is called when the rules were removed.
 To retrieve a list of registered rules, call the `getRules()` function. It accepts an
 optional array of rule identifiers with the same semantics as `removeRules()` and a callback function.
 
-    const rule_ids = ["id1", "id2", ...];
-    getRules(rule_ids, (details) => {...});
+```javascript
+const rule_ids = ["id1", "id2", ...];
+getRules(rule_ids, (details) => {...});
+```
 
 The `details` parameter passed to the `callback()` function refers to an array of rules including
 filled optional parameters.
@@ -137,7 +151,7 @@ const rule2 = {...};
 browser.declarativeWebRequest.onRequest.addRules([rule1, rule2]);
 ```
 
-**Prefer substring matching over regular expressions in an [events.UrlFilter](https://developer.chrome.com/docs/extensions/reference/api/events#type-UrlFilter).**
+**Prefer substring matching over regular expressions in an [events.UrlFilter](https://developer.chrome.com/docs/extensions/reference/api/events.md.txt#type-UrlFilter).**
 Substring based matching is extremely fast.
 Instead of
 
@@ -220,7 +234,7 @@ Events support specific filters that are meaningful to that event. The list of f
 supports will be listed in the documentation for that event in the "filters" section.
 
 When matching URLs (as in the example above), event filters support the same URL matching
-capabilities as expressible with a [`events.UrlFilter`](https://developer.chrome.com/docs/extensions/reference/api/events#type-UrlFilter), except for scheme and port matching.
+capabilities as expressible with a [`events.UrlFilter`](https://developer.chrome.com/docs/extensions/reference/api/events.md.txt#type-UrlFilter), except for scheme and port matching.
 
 <br />
 
@@ -261,7 +275,7 @@ An object which allows the addition and removal of listeners for a Chrome event.
 
   <br />
 
-  - rules [Rule](https://developer.chrome.com/docs/extensions/reference/api/events#type-Rule)\<anyany\>\[\]
+  - rules [Rule](https://developer.chrome.com/docs/extensions/reference/api/events.md.txt#type-Rule)\<anyany\>\[\]
 
     Rules to be registered. These do not replace previously registered rules.
   - callback function optional
@@ -275,7 +289,7 @@ An object which allows the addition and removal of listeners for a Chrome event.
 
     <br />
 
-    - rules [Rule](https://developer.chrome.com/docs/extensions/reference/api/events#type-Rule)\<anyany\>\[\]
+    - rules [Rule](https://developer.chrome.com/docs/extensions/reference/api/events.md.txt#type-Rule)\<anyany\>\[\]
 
       Rules that were registered, the optional parameters are filled with values.
 - getRules void
@@ -305,7 +319,7 @@ An object which allows the addition and removal of listeners for a Chrome event.
 
     <br />
 
-    - rules [Rule](https://developer.chrome.com/docs/extensions/reference/api/events#type-Rule)\<anyany\>\[\]
+    - rules [Rule](https://developer.chrome.com/docs/extensions/reference/api/events.md.txt#type-Rule)\<anyany\>\[\]
 
       Rules that were registered, the optional parameters are filled with values.
 - hasListener void

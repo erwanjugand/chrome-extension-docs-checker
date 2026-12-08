@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-Use the `chrome.proxy` API to manage Chrome's proxy settings. This API relies on the [ChromeSetting prototype of the type API](https://developer.chrome.com/docs/extensions/reference/api/types#type-ChromeSetting) for getting and setting the proxy configuration.
+Use the `browser.proxy` API to manage Chrome's proxy settings. This API relies on the [ChromeSetting prototype of the type API](https://developer.chrome.com/docs/extensions/reference/api/types.md.txt#type-ChromeSetting) for getting and setting the proxy configuration.
 
 <br />
 
@@ -23,19 +25,21 @@ Use the `chrome.proxy` API to manage Chrome's proxy settings. This API relies on
 You must declare the "proxy" permission in the [extension manifest](https://developer.chrome.com/docs/extensions/mv3/manifest) to use the proxy settings
 API. For example:
 
-    {
-      "name": "My extension",
-      ...
-      "permissions": [
-        "proxy"
-      ],
-      ...
-    }
+```json
+{
+  "name": "My extension",
+  ...
+  "permissions": [
+    "proxy"
+  ],
+  ...
+}
+```
 
 ## Concepts and usage
 
-Proxy settings are defined in a [`proxy.ProxyConfig`](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyConfig) object. Depending on Chrome's proxy settings,
-the settings may contain [`proxy.ProxyRules`](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyRules) or a [`proxy.PacScript`](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-PacScript).
+Proxy settings are defined in a [`proxy.ProxyConfig`](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyConfig) object. Depending on Chrome's proxy settings,
+the settings may contain [`proxy.ProxyRules`](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyRules) or a [`proxy.PacScript`](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-PacScript).
 
 ### Proxy modes
 
@@ -52,13 +56,13 @@ proxy usage. It can take the following values:
 
 `pac_script`
 :   In `pac_script` mode the proxy configuration is determined by a PAC script that is either retrieved
-    from the URL specified in the [`proxy.PacScript`](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-PacScript) object or taken literally from the `data` element
-    specified in the [`proxy.PacScript`](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-PacScript) object. Besides this, this mode allows no further parameters
+    from the URL specified in the [`proxy.PacScript`](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-PacScript) object or taken literally from the `data` element
+    specified in the [`proxy.PacScript`](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-PacScript) object. Besides this, this mode allows no further parameters
     in the `ProxyConfig` object.
 
 `fixed_servers`
-:   In `fixed_servers` mode the proxy configuration is codified in a [`proxy.ProxyRules`](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyRules) object. Its
-    structure is described in [Proxy rules](https://developer.chrome.com/docs/extensions/reference/api/proxy#proxy_rules). Besides this, the `fixed_servers` mode allows no further
+:   In `fixed_servers` mode the proxy configuration is codified in a [`proxy.ProxyRules`](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyRules) object. Its
+    structure is described in [Proxy rules](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#proxy_rules). Besides this, the `fixed_servers` mode allows no further
     parameters in the `ProxyConfig` object.
 
 `system`
@@ -69,7 +73,7 @@ proxy usage. It can take the following values:
 
 ### Proxy rules
 
-The [`proxy.ProxyRules`](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyRules) object can contain either a `singleProxy` attribute or a subset of
+The [`proxy.ProxyRules`](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyRules) object can contain either a `singleProxy` attribute or a subset of
 `proxyForHttp`, `proxyForHttps`, `proxyForFtp`, and `fallbackProxy`.
 
 In the first case, HTTP, HTTPS and FTP traffic is proxied through the specified proxy server. Other
@@ -81,11 +85,11 @@ directly without a proxy server.
 
 ### Proxy server objects
 
-A proxy server is configured in a [`proxy.ProxyServer`](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyServer) object. The connection to the proxy server
+A proxy server is configured in a [`proxy.ProxyServer`](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyServer) object. The connection to the proxy server
 (defined by the `host` attribute) uses the protocol defined in the `scheme` attribute. If no
 `scheme` is specified, the proxy connection defaults to `http`.
 
-If no `port` is defined in a [`proxy.ProxyServer`](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyServer) object, the port is derived from the scheme.
+If no `port` is defined in a [`proxy.ProxyServer`](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyServer) object, the port is derived from the scheme.
 The default ports are:
 
 | Scheme | Port |
@@ -144,50 +148,56 @@ the following entries:
 
 The following code sets a SOCKS 5 proxy for HTTP connections to all servers but foobar.com and uses
 direct connections for all other protocols. The settings apply to regular and incognito windows, as
-incognito windows inherit settings from regular windows. See also the [Types API](https://developer.chrome.com/docs/extensions/reference/api/types#type-ChromeSetting)
+incognito windows inherit settings from regular windows. See also the [Types API](https://developer.chrome.com/docs/extensions/reference/api/types.md.txt#type-ChromeSetting)
 documentation.
 
-    var config = {
-      mode: "fixed_servers",
-      rules: {
-        proxyForHttp: {
-          scheme: "socks5",
-          host: "1.2.3.4"
-        },
-        bypassList: ["foobar.com"]
-      }
-    };
-    browser.proxy.settings.set(
-      {value: config, scope: 'regular'},
-      function() {}
-    );
+```javascript
+var config = {
+  mode: "fixed_servers",
+  rules: {
+    proxyForHttp: {
+      scheme: "socks5",
+      host: "1.2.3.4"
+    },
+    bypassList: ["foobar.com"]
+  }
+};
+browser.proxy.settings.set(
+  {value: config, scope: 'regular'},
+  function() {}
+);
+```
 
 The following code sets a custom PAC script.
 
-    var config = {
-      mode: "pac_script",
-      pacScript: {
-        data: "function FindProxyForURL(url, host) {\n" +
-              "  if (host == 'foobar.com')\n" +
-              "    return 'PROXY blackhole:80';\n" +
-              "  return 'DIRECT';\n" +
-              "}"
-      }
-    };
-    browser.proxy.settings.set(
-      {value: config, scope: 'regular'},
-      function() {}
-    );
+```javascript
+var config = {
+  mode: "pac_script",
+  pacScript: {
+    data: "function FindProxyForURL(url, host) {\n" +
+          "  if (host == 'foobar.com')\n" +
+          "    return 'PROXY blackhole:80';\n" +
+          "  return 'DIRECT';\n" +
+          "}"
+  }
+};
+browser.proxy.settings.set(
+  {value: config, scope: 'regular'},
+  function() {}
+);
+```
 
 The next snippet queries the current effective proxy settings. The effective proxy settings can be
-determined by another extension or by a policy. See the [Types API](https://developer.chrome.com/docs/extensions/reference/api/types#type-ChromeSetting) documentation for details.
+determined by another extension or by a policy. See the [Types API](https://developer.chrome.com/docs/extensions/reference/api/types.md.txt#type-ChromeSetting) documentation for details.
 
-    browser.proxy.settings.get(
-      {'incognito': false},
-      function(config) {
-        console.log(JSON.stringify(config));
-      }
-    );
+```javascript
+browser.proxy.settings.get(
+  {'incognito': false},
+  function(config) {
+    console.log(JSON.stringify(config));
+  }
+);
+```
 
 Note that the `value` object passed to `set()` is not identical to the `value` object passed to
 callback function of `get()`. The latter will contain a `rules.proxyForHttp.port` element.
@@ -232,17 +242,17 @@ An object encapsulating a complete proxy configuration.
 
 #### Properties
 
-- mode [Mode](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-Mode)
+- mode [Mode](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-Mode)
 
   'direct' = Never use a proxy
   'auto_detect' = Auto detect proxy settings
   'pac_script' = Use specified PAC script
   'fixed_servers' = Manually specify proxy servers
   'system' = Use system proxy settings
-- pacScript [PacScript](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-PacScript) optional
+- pacScript [PacScript](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-PacScript) optional
 
   The proxy auto-config (PAC) script for this configuration. Use this for 'pac_script' mode.
-- rules [ProxyRules](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyRules) optional
+- rules [ProxyRules](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyRules) optional
 
   The proxy rules describing this configuration. Use this for 'fixed_servers' mode.
 
@@ -255,19 +265,19 @@ An object encapsulating the set of proxy rules for all protocols. Use either 'si
 - bypassList string\[\] optional
 
   List of servers to connect to without a proxy server.
-- fallbackProxy [ProxyServer](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyServer) optional
+- fallbackProxy [ProxyServer](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyServer) optional
 
   The proxy server to be used for everthing else or if any of the specific proxyFor... is not specified.
-- proxyForFtp [ProxyServer](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyServer) optional
+- proxyForFtp [ProxyServer](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyServer) optional
 
   The proxy server to be used for FTP requests.
-- proxyForHttp [ProxyServer](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyServer) optional
+- proxyForHttp [ProxyServer](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyServer) optional
 
   The proxy server to be used for HTTP requests.
-- proxyForHttps [ProxyServer](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyServer) optional
+- proxyForHttps [ProxyServer](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyServer) optional
 
   The proxy server to be used for HTTPS requests.
-- singleProxy [ProxyServer](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyServer) optional
+- singleProxy [ProxyServer](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyServer) optional
 
   The proxy server to be used for all per-URL requests (that is http, https, and ftp).
 
@@ -283,7 +293,7 @@ An object encapsulating a single proxy server's specification.
 - port number optional
 
   The port of the proxy server. Defaults to a port that depends on the scheme.
-- scheme [Scheme](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-Scheme) optional
+- scheme [Scheme](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-Scheme) optional
 
   The scheme (protocol) of the proxy server itself. Defaults to 'http'.
 
@@ -309,7 +319,7 @@ Proxy settings to be used. The value of this setting is a ProxyConfig object.
 
 #### Type
 
-[types.ChromeSetting](https://developer.chrome.com/docs/extensions/reference/types/#type-ChromeSetting)\<[ProxyConfig](https://developer.chrome.com/docs/extensions/reference/api/proxy#type-ProxyConfig)\>
+[types.ChromeSetting](https://developer.chrome.com/docs/extensions/reference/types/#type-ChromeSetting)\<[ProxyConfig](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt#type-ProxyConfig)\>
 
 ## Events
 

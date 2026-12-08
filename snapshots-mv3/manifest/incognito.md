@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 Use the `"incognito"` manifest key with either `"spanning"` or `"split"` to specify how this
 extension will behave if allowed to run in incognito mode. Use `"not_allowed"` to prevent this
 extension from being enabled in incognito mode.

@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 The `"mime_types_handler"` manifest key registers your extension as a handler for supported MIME types, such as `application/pdf`. When a user opens a document of a registered MIME type, Chrome loads your handler page in place of its built-in viewer.
 
 For more information and examples, see the [`chrome.mimeHandler`](https://developer.chrome.com/docs/extensions/reference/api/mimeHandler.md.txt) API documentation.

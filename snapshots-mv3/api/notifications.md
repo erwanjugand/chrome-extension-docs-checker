@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
@@ -61,10 +63,10 @@ Use the `chrome.notifications` API to create rich notifications using templates 
 
   <br />
 
-  A URL to the app icon mask. URLs have the same restrictions as [iconUrl](https://developer.chrome.com/docs/extensions/reference/api/notifications#property-NotificationOptions-iconUrl).
+  A URL to the app icon mask. URLs have the same restrictions as [iconUrl](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#property-NotificationOptions-iconUrl).
 
   The app icon mask should be in alpha channel, as only the alpha channel of the image will be considered.
-- buttons [NotificationButton](https://developer.chrome.com/docs/extensions/reference/api/notifications#type-NotificationButton)\[\] optional
+- buttons [NotificationButton](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#type-NotificationButton)\[\] optional
 
   Text and icons for up to two notification action buttons.
 - contextMessage string optional
@@ -79,7 +81,7 @@ Use the `chrome.notifications` API to create rich notifications using templates 
 
   URLs can be a data URL, a blob URL, or a URL relative to a resource within this extension's .crx file
 
-  \*\*Note:\*\*This value is required for the [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications#method-create)`()` method.
+  \*\*Note:\*\*This value is required for the [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#method-create)`()` method.
 - imageUrl string optional
   Deprecated since Chrome 59
 
@@ -87,7 +89,7 @@ Use the `chrome.notifications` API to create rich notifications using templates 
 
   <br />
 
-  A URL to the image thumbnail for image-type notifications. URLs have the same restrictions as [iconUrl](https://developer.chrome.com/docs/extensions/reference/api/notifications#property-NotificationOptions-iconUrl).
+  A URL to the image thumbnail for image-type notifications. URLs have the same restrictions as [iconUrl](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#property-NotificationOptions-iconUrl).
 - isClickable boolean optional
   Deprecated since Chrome 67
 
@@ -95,17 +97,17 @@ Use the `chrome.notifications` API to create rich notifications using templates 
 
   <br />
 
-- items [NotificationItem](https://developer.chrome.com/docs/extensions/reference/api/notifications#type-NotificationItem)\[\] optional
+- items [NotificationItem](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#type-NotificationItem)\[\] optional
 
   Items for multi-item notifications. Users on Mac OS X only see the first item.
 - message string optional
 
   Main notification content.
 
-  \*\*Note:\*\*This value is required for the [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications#method-create)`()` method.
+  \*\*Note:\*\*This value is required for the [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#method-create)`()` method.
 - priority number optional
 
-  Priority ranges from -2 to 2. -2 is lowest priority. 2 is highest. Zero is default. On platforms that don't support a notification center (Windows, Linux \& Mac), -2 and -1 result in an error as notifications with those priorities will not be shown at all.
+  Priority ranges from -2 to 2. -2 is lowest priority. 2 is highest. Zero is default. On platforms that don't support a notification center (Windows, Linux \& Mac), -2 and -1 result in an error as notifications with those priorities will not be shown at all. On all platforms, values outside of -2 to 2 result in an error. The priority is otherwise ignored on Windows and Mac.
 - progress number optional
 
   Current progress ranges from 0 to 100.
@@ -121,10 +123,10 @@ Use the `chrome.notifications` API to create rich notifications using templates 
 
   Title of the notification (e.g. sender name for email).
 
-  \*\*Note:\*\*This value is required for the [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications#method-create)`()` method.
-- type [TemplateType](https://developer.chrome.com/docs/extensions/reference/api/notifications#type-TemplateType) optional
+  \*\*Note:\*\*This value is required for the [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#method-create)`()` method.
+- type [TemplateType](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#type-TemplateType) optional
 
-  Which type of notification to display. *Required for [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications#method-create)* method.
+  Which type of notification to display. *Required for [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#method-create)* method.
 
 ### PermissionLevel
 
@@ -168,7 +170,7 @@ Clears the specified notification.
 
 - notificationId string
 
-  The id of the notification to be cleared. This is returned by [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications#method-create) method.
+  The id of the notification to be cleared. This is returned by [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#method-create) method.
 
 #### Returns
 
@@ -195,7 +197,7 @@ Creates and displays a notification.
   Identifier of the notification. If not set or empty, an ID will automatically be generated. If it matches an existing notification, this method first clears that notification before proceeding with the create operation. The identifier may not be longer than 500 characters.
 
   The `notificationId` parameter is required before Chrome 42.
-- options [NotificationOptions](https://developer.chrome.com/docs/extensions/reference/api/notifications#type-NotificationOptions)
+- options [NotificationOptions](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#type-NotificationOptions)
 
   Contents of the notification.
 
@@ -224,14 +226,14 @@ Retrieves all the notifications of this app or extension.
 ### getPermissionLevel()
 
 ```typescript
-browser.notifications.getPermissionLevel(): Promise<https://developer.chrome.com/docs/extensions/reference/api/notifications#type-PermissionLevel>
+browser.notifications.getPermissionLevel(): Promise<PermissionLevel>
 ```
 
 Retrieves whether the user has enabled notifications from this app or extension.
 
 #### Returns
 
-- Promise\<[PermissionLevel](https://developer.chrome.com/docs/extensions/reference/api/notifications#type-PermissionLevel)\>
+- Promise\<[PermissionLevel](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#type-PermissionLevel)\>
   Chrome 116+ browser.\* since Chrome 148
 
   Returns a Promise which resolves with the current permission level.
@@ -251,8 +253,8 @@ Updates an existing notification.
 
 - notificationId string
 
-  The id of the notification to be updated. This is returned by [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications#method-create) method.
-- options [NotificationOptions](https://developer.chrome.com/docs/extensions/reference/api/notifications#type-NotificationOptions)
+  The id of the notification to be updated. This is returned by [`notifications.create`](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#method-create) method.
+- options [NotificationOptions](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#type-NotificationOptions)
 
   Contents of the notification to update to.
 
@@ -365,7 +367,7 @@ The user changes the permission level. As of Chrome 47, only ChromeOS has UI tha
 
   <br />
 
-  - level [PermissionLevel](https://developer.chrome.com/docs/extensions/reference/api/notifications#type-PermissionLevel)
+  - level [PermissionLevel](https://developer.chrome.com/docs/extensions/reference/api/notifications.md.txt#type-PermissionLevel)
 
 ### onShowSettings
 

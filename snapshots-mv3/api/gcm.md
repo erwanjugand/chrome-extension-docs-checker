@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
@@ -26,6 +28,12 @@ Use `chrome.gcm` to enable apps and extensions to send and receive messages thro
 
 ### MAX_MESSAGE_SIZE
 
+Deprecated
+
+Sending messages via [`gcm.send`](https://developer.chrome.com/docs/extensions/reference/api/gcm.md.txt#method-send) is no longer supported.
+
+<br />
+
 The maximum size (in bytes) of all key/value pairs in a message.
 
 #### Value
@@ -36,11 +44,17 @@ The maximum size (in bytes) of all key/value pairs in a message.
 
 ### register()
 
+Deprecated
+
 ```typescript
 browser.gcm.register(
   senderIds: string[],
 ): Promise<string>
 ```
+
+Please use [`instanceID.getToken`](https://developer.chrome.com/docs/extensions/reference/instanceID/#method-getToken).
+
+<br />
 
 Registers the application with FCM. The registration ID will be returned by the `callback`. If `register` is called again with the same list of `senderIds`, the same registration ID will be returned.
 
@@ -59,11 +73,17 @@ Registers the application with FCM. The registration ID will be returned by the 
 
 ### send()
 
+Deprecated
+
 ```typescript
 browser.gcm.send(
   message: object,
 ): Promise<string>
 ```
+
+Sending messages is no longer supported.
+
+<br />
 
 Sends a message according to its contents.
 
@@ -74,7 +94,7 @@ Sends a message according to its contents.
   A message to send to the other party via FCM.
   - data object
 
-    Message data to send to the server. Case-insensitive `goog.` and `google`, as well as case-sensitive `collapse_key` are disallowed as key prefixes. Sum of all key/value pairs should not exceed [`gcm.MAX_MESSAGE_SIZE`](https://developer.chrome.com/docs/extensions/reference/api/gcm#property-MAX_MESSAGE_SIZE).
+    Message data to send to the server. Case-insensitive `goog.` and `google`, as well as case-sensitive `collapse_key` are disallowed as key prefixes. Sum of all key/value pairs should not exceed [`gcm.MAX_MESSAGE_SIZE`](https://developer.chrome.com/docs/extensions/reference/api/gcm.md.txt#property-MAX_MESSAGE_SIZE).
   - destinationId string
 
     The ID of the server to send the message to as assigned by [Google API Console](https://console.cloud.google.com/apis/dashboard).
@@ -94,9 +114,15 @@ Sends a message according to its contents.
 
 ### unregister()
 
+Deprecated
+
 ```typescript
 browser.gcm.unregister(): Promise<void>
 ```
+
+Please use [`instanceID.deleteToken`](https://developer.chrome.com/docs/extensions/reference/instanceID/#method-deleteToken) or [`instanceID.deleteID`](https://developer.chrome.com/docs/extensions/reference/instanceID/#method-deleteID).
+
+<br />
 
 Unregisters the application from FCM.
 
@@ -168,11 +194,17 @@ Fired when a FCM server had to delete messages sent by an app server to the appl
 
 ### onSendError
 
+Deprecated
+
 ```typescript
 browser.gcm.onSendError.addListener(
   callback: function,
 )
 ```
+
+Sending messages via [`gcm.send`](https://developer.chrome.com/docs/extensions/reference/api/gcm.md.txt#method-send) is no longer supported.
+
+<br />
 
 Fired when it was not possible to send a message to the FCM server.
 

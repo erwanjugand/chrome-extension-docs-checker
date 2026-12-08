@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-Use the `chrome.dom` API to access special DOM APIs for Extensions
+Use the `browser.dom` API to access special DOM APIs for Extensions
 
 <br />
 

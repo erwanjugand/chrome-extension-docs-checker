@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 One to four dot-separated integers identifying the version of this extension. A couple of rules
 apply to the integers:
 

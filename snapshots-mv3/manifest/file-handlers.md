@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 The `"file_handlers"` manifest key specifies file types to be handled by a ChromeOS extension. To process a file, use the web platform's [Launch Handler API](https://developer.mozilla.org/docs/Web/API/Launch_Handler_API). For extension specific information, see [File Handling](https://developer.chrome.com/docs/extensions/how-to/web-platform/file-handling-chromeos.md.txt).
 
 > [!NOTE]

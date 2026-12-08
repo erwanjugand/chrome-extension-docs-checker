@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/storage/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-Use the `chrome.storage` API to store, retrieve, and track changes to user data.
+Use the `browser.storage` API to store, retrieve, and track changes to user data.
 
 <br />
 
@@ -17,16 +19,18 @@ Use the `chrome.storage` API to store, retrieve, and track changes to user data.
 <br />
 
 To use the storage API, declare the `"storage"` permission in the extension
-[manifest](https://developer.chrome.com/docs/extensions/reference/manifest). For example:
+[manifest](https://developer.chrome.com/docs/extensions/reference/manifest.md.txt). For example:
 
-    {
-      "name": "My extension",
-      ...
-      "permissions": [
-        "storage"
-      ],
-      ...
-    }
+```json
+{
+  "name": "My extension",
+  ...
+  "permissions": [
+    "storage"
+  ],
+  ...
+}
+```
 
 <br />
 
@@ -39,24 +43,30 @@ The following samples demonstrate the `local`, `sync`, and
 
 ### Example (Local)
 
-    await browser.storage.local.set({ key: value });
-    console.log("Value is set");
-    const result = await browser.storage.local.get(["key"]);
-    console.log("Value is " + result.key);
+```javascript
+await browser.storage.local.set({ key: value });
+console.log("Value is set");
+const result = await browser.storage.local.get(["key"]);
+console.log("Value is " + result.key);
+```
 
 ### Example (Sync)
 
-    await browser.storage.sync.set({ key: value });
-    console.log("Value is set");
-    const result = await browser.storage.sync.get(["key"]);
-    console.log("Value is " + result.key);
+```javascript
+await browser.storage.sync.set({ key: value });
+console.log("Value is set");
+const result = await browser.storage.sync.get(["key"]);
+console.log("Value is " + result.key);
+```
 
 ### Example (Session)
 
-    await browser.storage.session.set({ key: value });
-    console.log("Value is set");
-    const result = await browser.storage.session.get(["key"]);
-    console.log("Value is " + result.key);
+```javascript
+await browser.storage.session.set({ key: value });
+console.log("Value is set");
+const result = await browser.storage.session.get(["key"]);
+console.log("Value is " + result.key);
+```
 
 To see other demos of the Storage API, explore any of the following samples:
 
@@ -71,8 +81,8 @@ The Storage API provides an extension-specific way to persist user data and stat
 - The JSON serializable values are stored as object properties.
 - The Storage API is asynchronous with bulk read and write operations.
 - Even if the user clears the cache and browsing history, the data persists.
-- Stored settings persist even when using [split incognito](https://developer.chrome.com/docs/extensions/reference/manifest/incognito).
-- Includes an exclusive read-only [managed storage area](https://developer.chrome.com/docs/extensions/reference/api/storage#property-managed) for enterprise policies.
+- Stored settings persist even when using [split incognito](https://developer.chrome.com/docs/extensions/reference/manifest/incognito.md.txt).
+- Includes an exclusive read-only [managed storage area](https://developer.chrome.com/docs/extensions/reference/api/storage.md.txt#property-managed) for enterprise policies.
 
 ### Can extensions use web storage APIs?
 
@@ -84,14 +94,14 @@ While extensions can use the [`Storage`](https://developer.mozilla.org/docs/Web/
 
 To move data from web storage APIs to extension storage APIs from a service worker:
 
-1. Prepare an offscreen document html page and script file. The script file should contain a conversion routine and an [`onMessage`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onMessage) handler.
+1. Prepare an offscreen document html page and script file. The script file should contain a conversion routine and an [`onMessage`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onMessage) handler.
 2. In the extension service worker, check `browser.storage` for your data.
-3. If your data isn't found, call [`createDocument()`](https://developer.chrome.com/docs/extensions/reference/api/offscreen#method-createDocument).
-4. After the returned Promise resolves, call [`sendMessage()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-sendMessage) to start the conversion routine.
+3. If your data isn't found, call [`createDocument()`](https://developer.chrome.com/docs/extensions/reference/api/offscreen.md.txt#method-createDocument).
+4. After the returned Promise resolves, call [`sendMessage()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-sendMessage) to start the conversion routine.
 5. Inside the offscreen document's `onMessage` handler, call the conversion routine.
 
 There are also some nuances to how web storage APIs work in extensions. Learn more in the
-[Storage and Cookies](https://developer.chrome.com/docs/extensions/develop/concepts/storage-and-cookies) article.
+[Storage and Cookies](https://developer.chrome.com/docs/extensions/develop/concepts/storage-and-cookies.md.txt) article.
 
 ### Storage and throttling limits
 
@@ -100,7 +110,7 @@ The Storage API has usage limitations:
 - Storing data has performance costs, and the API includes storage quotas. Plan the data you intend to store, so you maintain storage space.
 - Storage can take time to complete. Structure your code to account for that time.
 
-For details on storage area limitations and what happens when they're exceeded, see the quota information for [`sync`](https://developer.chrome.com/docs/extensions/reference/api/storage#property-sync), [`local`](https://developer.chrome.com/docs/extensions/reference/api/storage#property-local), and [`session`](https://developer.chrome.com/docs/extensions/reference/api/storage#property-session).
+For details on storage area limitations and what happens when they're exceeded, see the quota information for [`sync`](https://developer.chrome.com/docs/extensions/reference/api/storage.md.txt#property-sync), [`local`](https://developer.chrome.com/docs/extensions/reference/api/storage.md.txt#property-local), and [`session`](https://developer.chrome.com/docs/extensions/reference/api/storage.md.txt#property-session).
 
 ## Storage areas
 
@@ -108,17 +118,17 @@ The Storage API is divided into the following storage areas:
 
 ### Local
 
-Data is stored locally and cleared when the extension is removed. The storage limit is 10 MB (5 MB in Chrome 113 and earlier), but can be increased by requesting the `"unlimitedStorage"` permission. We recommend using `storage.local` to store larger amounts of data. By default, it's exposed to content scripts, but this behavior can be changed by calling [`browser.storage.local.setAccessLevel()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#method-StorageArea-setAccessLevel).
+Data is stored locally and cleared when the extension is removed. The storage limit is 10 MB (5 MB in Chrome 113 and earlier), but can be increased by requesting the `"unlimitedStorage"` permission. We recommend using `storage.local` to store larger amounts of data. By default, it's exposed to content scripts, but this behavior can be changed by calling [`browser.storage.local.setAccessLevel()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#method-StorageArea-setAccessLevel).
 
 ### Managed
 
 Managed storage is read-only for policy-installed extensions. It's managed by system administrators, using a developer-defined schema and enterprise policies. Policies are similar to options but are configured by a system administrator, instead of the user. This allows the extension to be preconfigured for all users of an organization.
 
-By default, `storage.managed` is exposed to content scripts, but this behavior can be changed by calling [`browser.storage.managed.setAccessLevel()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#method-StorageArea-setAccessLevel). For information on policies, see [Documentation for Administrators](https://www.chromium.org/administrators/). To learn more about the `managed` storage area, see [Manifest for storage areas](https://developer.chrome.com/docs/extensions/reference/api/storage).
+By default, `storage.managed` is exposed to content scripts, but this behavior can be changed by calling [`browser.storage.managed.setAccessLevel()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#method-StorageArea-setAccessLevel). For information on policies, see [Documentation for Administrators](https://www.chromium.org/administrators/). To learn more about the `managed` storage area, see [Manifest for storage areas](https://developer.chrome.com/docs/extensions/reference/api/storage.md.txt).
 
 ### Session
 
-Session storage holds data in memory while an extension is loaded. The storage is cleared if the extension is disabled, reloaded, updated, and when the browser restarts. By default, it's not exposed to content scripts, but this behavior can be changed by calling [`browser.storage.session.setAccessLevel()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#method-StorageArea-setAccessLevel). The storage limit is 10 MB (1 MB in Chrome 111 and earlier).
+Session storage holds data in memory while an extension is loaded. The storage is cleared if the extension is disabled, reloaded, updated, and when the browser restarts. By default, it's not exposed to content scripts, but this behavior can be changed by calling [`browser.storage.session.setAccessLevel()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#method-StorageArea-setAccessLevel). The storage limit is 10 MB (1 MB in Chrome 111 and earlier).
 
 The `storage.session` interface is one of several [we recommend for service workers](https://developer.chrome.com/docs/extensions/mv3/service_workers/service-worker-lifecycle#persist-data).
 
@@ -126,43 +136,43 @@ The `storage.session` interface is one of several [we recommend for service work
 
 If the user enables syncing, the data syncs with every Chrome browser that the user is logged into. If disabled, it behaves like `storage.local`. Chrome stores the data locally when the browser is offline and resumes syncing when it's back online. The quota limitation is approximately 100 KB, 8 KB per item.
 
-We recommend using `storage.sync` to preserve user settings across synced browsers. If you're working with sensitive user data, instead use `storage.session`. By default, `storage.sync` is exposed to content scripts, but this behavior can be changed by calling [`browser.storage.sync.setAccessLevel()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#method-StorageArea-setAccessLevel).
+We recommend using `storage.sync` to preserve user settings across synced browsers. If you're working with sensitive user data, instead use `storage.session`. By default, `storage.sync` is exposed to content scripts, but this behavior can be changed by calling [`browser.storage.sync.setAccessLevel()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#method-StorageArea-setAccessLevel).
 
 ## Methods and events
 
-All storage areas implement the [`StorageArea`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea) interface.
+All storage areas implement the [`StorageArea`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt) interface.
 
 ### get()
 
-The [`get()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#method-StorageArea-get) method lets you read one or more keys from a `StorageArea`.
+The [`get()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#method-StorageArea-get) method lets you read one or more keys from a `StorageArea`.
 
 ### getBytesInUse()
 
-The [`getBytesInUse()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#method-StorageArea-getBytesInUse) method lets you see the quota used by a `StorageArea`.
+The [`getBytesInUse()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#method-StorageArea-getBytesInUse) method lets you see the quota used by a `StorageArea`.
 
 ### getKeys()
 
-The [`getKeys()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#method-StorageArea-getKeys) method lets you get all keys stored in a `StorageArea`.
+The [`getKeys()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#method-StorageArea-getKeys) method lets you get all keys stored in a `StorageArea`.
 
 ### remove()
 
-The [`remove()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#method-StorageArea-remove) method lets you remove an item from a `StorageArea`.
+The [`remove()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#method-StorageArea-remove) method lets you remove an item from a `StorageArea`.
 
 ### set()
 
-The [`set()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#method-StorageArea-set) method lets you set an item in a `StorageArea`.
+The [`set()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#method-StorageArea-set) method lets you set an item in a `StorageArea`.
 
 ### setAccessLevel()
 
-The [`setAccessLevel()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#method-StorageArea-setAccessLevel) method lets you control access to a `StorageArea`.
+The [`setAccessLevel()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#method-StorageArea-setAccessLevel) method lets you control access to a `StorageArea`.
 
 ### clear()
 
-The [`clear()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#method-StorageArea-clear) method lets you clear all data from a `StorageArea`.
+The [`clear()`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#method-StorageArea-clear) method lets you clear all data from a `StorageArea`.
 
 ### onChanged
 
-The [`onChanged`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea#event-StorageArea-onChanged) event lets you monitor changes to a `StorageArea`.
+The [`onChanged`](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea.md.txt#event-StorageArea-onChanged) event lets you monitor changes to a `StorageArea`.
 
 ## Use cases
 
@@ -174,58 +184,66 @@ To track changes made to storage, add a listener to its `onChanged` event. When 
 
 background.js:
 
-    browser.storage.onChanged.addListener((changes, namespace) => {
-      for (let [key, { oldValue, newValue }] of Object.entries(changes)) {
-        console.log(
-          `Storage key "${key}" in namespace "${namespace}" changed.`,
-          `Old value was "${oldValue}", new value is "${newValue}".`
-        );
-      }
-    });
+```javascript
+browser.storage.onChanged.addListener((changes, namespace) => {
+  for (let [key, { oldValue, newValue }] of Object.entries(changes)) {
+    console.log(
+      `Storage key "${key}" in namespace "${namespace}" changed.`,
+      `Old value was "${oldValue}", new value is "${newValue}".`
+    );
+  }
+});
+```
 
-We can take this idea even further. In this example, we have an [options page](https://developer.chrome.com/docs/extensions/develop/ui/options-page) that
+We can take this idea even further. In this example, we have an [options page](https://developer.chrome.com/docs/extensions/develop/ui/options-page.md.txt) that
 allows the user to toggle a "debug mode" (implementation not shown here). The options page immediately saves the new settings to `storage.sync`, and the service worker uses `storage.onChanged` to apply the setting as soon as possible.
 
 options.html:
 
-    <!-- type="module" allows you to use top level await -->
-    <script defer src="options.js" type="module"></script>
-    <form id="optionsForm">
-      <label for="debug">
-        <input type="checkbox" name="debug" id="debug">
-        Enable debug mode
-      </label>
-    </form>
+```html
+<!-- type="module" allows you to use top level await -->
+<script defer src="options.js" type="module"></script>
+<form id="optionsForm">
+  <label for="debug">
+    <input type="checkbox" name="debug" id="debug">
+    Enable debug mode
+  </label>
+</form>
+```
 
 options.js:
 
-    // In-page cache of the user's options
-    const options = {};
-    const optionsForm = document.getElementById("optionsForm");
+```javascript
+// In-page cache of the user's options
+const options = {};
+const optionsForm = document.getElementById("optionsForm");
 
-    // Immediately persist options changes
-    optionsForm.debug.addEventListener("change", (event) => {
-      options.debug = event.target.checked;
-      browser.storage.sync.set({ options });
-    });
+// Immediately persist options changes
+optionsForm.debug.addEventListener("change", (event) => {
+  options.debug = event.target.checked;
+  browser.storage.sync.set({ options });
+});
 
-    // Initialize the form with the user's option settings
-    const data = await browser.storage.sync.get("options");
-    Object.assign(options, data.options);
-    optionsForm.debug.checked = Boolean(options.debug);
+// Initialize the form with the user's option settings
+const data = await browser.storage.sync.get("options");
+Object.assign(options, data.options);
+optionsForm.debug.checked = Boolean(options.debug);
+```
 
 background.js:
 
-    function setDebugMode() { /* ... */ }
+```javascript
+function setDebugMode() { /* ... */ }
 
-    // Watch for changes to the user's options & apply them
-    browser.storage.onChanged.addListener((changes, area) => {
-      if (area === 'sync' && changes.options?.newValue) {
-        const debugMode = Boolean(changes.options.newValue.debug);
-        console.log('enable debug mode?', debugMode);
-        setDebugMode(debugMode);
-      }
-    });
+// Watch for changes to the user's options & apply them
+browser.storage.onChanged.addListener((changes, area) => {
+  if (area === 'sync' && changes.options?.newValue) {
+    const debugMode = Boolean(changes.options.newValue.debug);
+    console.log('enable debug mode?', debugMode);
+    setDebugMode(debugMode);
+  }
+});
+```
 
 ### Asynchronous preload from storage
 
@@ -236,31 +254,33 @@ global to be populated before executing its logic.
 
 background.js:
 
-    // Where we will expose all the data we retrieve from storage.sync.
-    const storageCache = { count: 0 };
-    // Asynchronously retrieve data from storage.sync, then cache it.
-    const initStorageCache = browser.storage.sync.get().then((items) => {
-      // Copy the data retrieved from storage into storageCache.
-      Object.assign(storageCache, items);
-    });
+```javascript
+// Where we will expose all the data we retrieve from storage.sync.
+const storageCache = { count: 0 };
+// Asynchronously retrieve data from storage.sync, then cache it.
+const initStorageCache = browser.storage.sync.get().then((items) => {
+  // Copy the data retrieved from storage into storageCache.
+  Object.assign(storageCache, items);
+});
 
-    browser.action.onClicked.addListener(async (tab) => {
-      try {
-        await initStorageCache;
-      } catch (e) {
-        // Handle error that occurred during storage initialization.
-      }
+browser.action.onClicked.addListener(async (tab) => {
+  try {
+    await initStorageCache;
+  } catch (e) {
+    // Handle error that occurred during storage initialization.
+  }
 
-      // Normal action handler logic.
-      storageCache.count++;
-      storageCache.lastTabId = tab.id;
-      browser.storage.sync.set(storageCache);
-    });
+  // Normal action handler logic.
+  storageCache.count++;
+  storageCache.lastTabId = tab.id;
+  browser.storage.sync.set(storageCache);
+});
+```
 
 ## DevTools
 
 You can view and edit data stored using the API in DevTools. To learn more, see
-the [View and edit extension storage](https://developer.chrome.com/docs/devtools/storage/extensionstorage)
+the [View and edit extension storage](https://developer.chrome.com/docs/devtools/storage/extensionstorage.md.txt)
 page in the DevTools documentation.
 
 <br />
@@ -311,7 +331,7 @@ Items in the `local` storage area are local to each machine.
 
 ### managed
 
-Items in the `managed` storage area are set by an enterprise policy configured by the domain administrator, and are read-only for the extension; trying to modify this namespace results in an error. For information on configuring a policy, see [Manifest for storage areas](https://developer.chrome.com/docs/extensions/reference/manifest/storage).
+Items in the `managed` storage area are set by an enterprise policy configured by the domain administrator, and are read-only for the extension; trying to modify this namespace results in an error. For information on configuring a policy, see [Manifest for storage areas](https://developer.chrome.com/docs/extensions/reference/manifest/storage.md.txt).
 
 #### Type
 

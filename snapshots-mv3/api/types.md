@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-The `chrome.types` API contains type declarations for Chrome.
+The `browser.types` API contains type declarations for Chrome.
 
 <br />
 
@@ -16,7 +18,7 @@ The `chrome.types` API contains type declarations for Chrome.
 
 ## Chrome settings
 
-The [`ChromeSetting`](https://developer.chrome.com/docs/extensions/reference/api/types#type-ChromeSetting) type provides a common set of functions (`get()`, `set()`, and `clear()`)
+The [`ChromeSetting`](https://developer.chrome.com/docs/extensions/reference/api/types.md.txt#type-ChromeSetting) type provides a common set of functions (`get()`, `set()`, and `clear()`)
 as well as an event publisher (`onChange`) for settings of the Chrome browser. The [proxy settings
 examples](https://developer.chrome.com/docs/extensions/reference/api/proxy#examples) demonstrate how these functions are intended to be used.
 
@@ -110,7 +112,7 @@ An interface that allows access to a Chrome browser setting. See [`accessibility
 
         Whether the value that has changed is specific to the incognito session.
         This property will *only* be present if the user has enabled the extension in incognito mode.
-      - levelOfControl [LevelOfControl](https://developer.chrome.com/docs/extensions/reference/api/types#type-LevelOfControl)
+      - levelOfControl [LevelOfControl](https://developer.chrome.com/docs/extensions/reference/api/types.md.txt#type-LevelOfControl)
 
         The level of control of the setting.
       - value T
@@ -132,7 +134,7 @@ An interface that allows access to a Chrome browser setting. See [`accessibility
   - details object
 
     Which setting to clear.
-    - scope [ChromeSettingScope](https://developer.chrome.com/docs/extensions/reference/api/types#type-ChromeSettingScope) optional
+    - scope [ChromeSettingScope](https://developer.chrome.com/docs/extensions/reference/api/types.md.txt#type-ChromeSettingScope) optional
 
       Where to clear the setting (default: regular).
   - returnsPromise\<void\>
@@ -176,7 +178,7 @@ An interface that allows access to a Chrome browser setting. See [`accessibility
   - details object
 
     Which setting to change.
-    - scope [ChromeSettingScope](https://developer.chrome.com/docs/extensions/reference/api/types#type-ChromeSettingScope) optional
+    - scope [ChromeSettingScope](https://developer.chrome.com/docs/extensions/reference/api/types.md.txt#type-ChromeSettingScope) optional
 
       Where to set the setting (default: regular).
     - value T

@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 This value maintains the unique ID of an extension, or theme when it is loaded
 during development.
 [Video](https://www.youtube.com/watch?v=cHzsNU84u6g)

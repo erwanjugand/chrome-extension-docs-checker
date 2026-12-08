@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 A plain text string (no HTML or other formatting; no more than 132 characters) that describes the
 extension. For example:
 

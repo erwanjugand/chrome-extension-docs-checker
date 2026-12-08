@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-Use the `chrome.permissions` API to request [declared optional permissions](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions) at run time rather than install time, so users understand why the permissions are needed and grant only those that are necessary.
+Use the `browser.permissions` API to request [declared optional permissions](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions.md.txt) at run time rather than install time, so users understand why the permissions are needed and grant only those that are necessary.
 
 <br />
 
@@ -16,10 +18,10 @@ Use the `chrome.permissions` API to request [declared optional permissions](http
 
 Permission warnings exist to describe the capabilities granted by an API, but some of these warnings may not be obvious. The Permissions API allows developers to explain permission warnings and introduce new features gradually which gives users a risk-free introduction to the extension. This way, users can specify how much access they are willing to grant and which features they want to enable.
 
-For example, the [optional permissions extension's](https://github.com/GoogleChrome/chrome-extensions-samples/tree/main/functional-samples/sample.optional_permissions) core functionality is overriding the new tab page. One feature is displaying the user's goal of the day. This feature only requires the [storage](https://developer.chrome.com/docs/extensions/reference/api/storage) permission, which does not include a warning. The extension has an additional feature, that users can enable by clicking the following button:
+For example, the [optional permissions extension's](https://github.com/GoogleChrome/chrome-extensions-samples/tree/main/functional-samples/sample.optional_permissions) core functionality is overriding the new tab page. One feature is displaying the user's goal of the day. This feature only requires the [storage](https://developer.chrome.com/docs/extensions/reference/api/storage.md.txt) permission, which does not include a warning. The extension has an additional feature, that users can enable by clicking the following button:
 ![An extension button that enables additional features.](https://developer.chrome.com/static/docs/extensions/reference/api/permissions/images/extension-button-enables-c53fe17733b8f.png) An extension button that enables additional features.
 
-Displaying the user's top sites requires the [topSites](https://developer.chrome.com/docs/extensions/reference/api/topSites) permission, which has the following warning.
+Displaying the user's top sites requires the [topSites](https://developer.chrome.com/docs/extensions/reference/api/topSites.md.txt) permission, which has the following warning.
 ![Axtension warning for topSites API.](https://developer.chrome.com/static/docs/extensions/reference/api/permissions/images/extension-warning-topsit-8927d6b7cb863.png) An extension warning for `topSites` API
 
 <br />
@@ -46,18 +48,20 @@ Advantages of *optional* permissions:
 
 #### Step 2: Declare optional permissions in the manifest
 
-Declare optional permissions in your [extension manifest](https://developer.chrome.com/docs/extensions/reference/manifest) with the `optional_permissions` key,
-using the same format as the [permissions](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions) field:
+Declare optional permissions in your [extension manifest](https://developer.chrome.com/docs/extensions/reference/manifest.md.txt) with the `optional_permissions` key,
+using the same format as the [permissions](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions.md.txt) field:
 
-    {
-      "name": "My extension",
-      ...
-      "optional_permissions": ["tabs"],
-      "optional_host_permissions": ["https://www.google.com/"],
-      ...
-    }
+```json
+{
+  "name": "My extension",
+  ...
+  "optional_permissions": ["tabs"],
+  "optional_host_permissions": ["https://www.google.com/"],
+  ...
+}
+```
 
-If you want to request hosts that you only discover at runtime, include `"https://*/*"` in your extension's `optional_host_permissions` field. This lets you specify any origin in [`"Permissions.origins"`](https://developer.chrome.com/docs/extensions/reference/api/permissions#property-Permissions-origins) as long as it has a matching
+If you want to request hosts that you only discover at runtime, include `"https://*/*"` in your extension's `optional_host_permissions` field. This lets you specify any origin in [`"Permissions.origins"`](https://developer.chrome.com/docs/extensions/reference/api/permissions.md.txt#property-Permissions-origins) as long as it has a matching
 scheme.
 
 **Permissions that can *not* be specified as optional**
@@ -66,39 +70,41 @@ Most Chrome extension permissions can be specified as optional, with the followi
 
 | Permission | Description |
 |---|---|
-| `"debugger"` | The [browser.debugger](https://developer.chrome.com/docs/extensions/reference/api/debugger) API serves as an alternate transport for Chrome's [remote debugging protocol](https://chromedevtools.github.io/devtools-protocol/). |
-| `"declarativeNetRequest"` | Grants the extension access to the [browser.declarativeNetRequest](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest) API. |
-| `"devtools"` | Allows extension to expand [Chrome DevTools](https://developer.chrome.com/docs/extensions/how-to/devtools/extend-devtools) functionality. |
+| `"debugger"` | The [browser.debugger](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt) API serves as an alternate transport for Chrome's [remote debugging protocol](https://chromedevtools.github.io/devtools-protocol/). |
+| `"declarativeNetRequest"` | Grants the extension access to the [browser.declarativeNetRequest](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest.md.txt) API. |
+| `"devtools"` | Allows extension to expand [Chrome DevTools](https://developer.chrome.com/docs/extensions/how-to/devtools/extend-devtools.md.txt) functionality. |
 | `"geolocation"` | Allows the extension to use the HTML5 [geolocation](https://w3c.github.io/geolocation-api/) API. |
-| `"mdns"` | Grants the extension access to the [browser.mdns](https://developer.chrome.com/docs/apps/reference/mdns) API. |
-| `"proxy"` | Grants the extension access to the [browser.proxy](https://developer.chrome.com/docs/extensions/reference/api/proxy) API to manage Chrome's proxy settings. |
-| `"tts"` | The [browser.tts](https://developer.chrome.com/docs/extensions/reference/api/tts) API plays synthesized text-to-speech (TTS). |
-| `"ttsEngine"` | The [browser.ttsEngine](https://developer.chrome.com/docs/extensions/reference/api/ttsEngine) API implements a text-to-speech (TTS) engine using an extension. |
+| `"mdns"` | Grants the extension access to the [browser.mdns](https://developer.chrome.com/docs/apps/reference/mdns.md.txt) API. |
+| `"proxy"` | Grants the extension access to the [browser.proxy](https://developer.chrome.com/docs/extensions/reference/api/proxy.md.txt) API to manage Chrome's proxy settings. |
+| `"tts"` | The [browser.tts](https://developer.chrome.com/docs/extensions/reference/api/tts.md.txt) API plays synthesized text-to-speech (TTS). |
+| `"ttsEngine"` | The [browser.ttsEngine](https://developer.chrome.com/docs/extensions/reference/api/ttsEngine.md.txt) API implements a text-to-speech (TTS) engine using an extension. |
 
-View [Declare Permissions](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions) for further information on available permissions and
+View [Declare Permissions](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions.md.txt) for further information on available permissions and
 their warnings.
 
 #### Step 3: Request optional permissions
 
 Request the permissions from within a user gesture using `permissions.request()`:
 
-    document.querySelector('#my-button').addEventListener('click', (event) => {
-      // Permissions must be requested from inside a user gesture, like a button's
-      // click handler.
-      browser.permissions.request({
-        permissions: ['tabs'],
-        origins: ['https://www.google.com/']
-      }, (granted) => {
-        // The callback argument will be true if the user granted the permissions.
-        if (granted) {
-          doSomething();
-        } else {
-          doSomethingElse();
-        }
-      });
-    });
+```javascript
+document.querySelector('#my-button').addEventListener('click', (event) => {
+  // Permissions must be requested from inside a user gesture, like a button's
+  // click handler.
+  browser.permissions.request({
+    permissions: ['tabs'],
+    origins: ['https://www.google.com/']
+  }, (granted) => {
+    // The callback argument will be true if the user granted the permissions.
+    if (granted) {
+      doSomething();
+    } else {
+      doSomethingElse();
+    }
+  });
+});
+```
 
-Chrome prompts the user if adding the permissions results in different [warning messages](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions) than
+Chrome prompts the user if adding the permissions results in different [warning messages](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions.md.txt) than
 the user has already seen and accepted. For example, the previous code might result in a prompt like
 this:
 ![An example permission confirmation prompt.](https://developer.chrome.com/static/docs/extensions/reference/api/permissions/images/perms-optional.png) An example permission confirmation prompt.
@@ -108,33 +114,37 @@ this:
 To check whether your extension has a specific permission or set of permissions, use
 `permission.contains()`:
 
-    browser.permissions.contains({
-      permissions: ['tabs'],
-      origins: ['https://www.google.com/']
-    }, (result) => {
-      if (result) {
-        // The extension has the permissions.
-      } else {
-        // The extension doesn't have the permissions.
-      }
-    });
+```javascript
+browser.permissions.contains({
+  permissions: ['tabs'],
+  origins: ['https://www.google.com/']
+}, (result) => {
+  if (result) {
+    // The extension has the permissions.
+  } else {
+    // The extension doesn't have the permissions.
+  }
+});
+```
 
 #### Step 5: Remove the permissions
 
 You should remove permissions when you no longer need them. After a permission has been removed,
 calling `permissions.request()` usually adds the permission back without prompting the user.
 
-    browser.permissions.remove({
-      permissions: ['tabs'],
-      origins: ['https://www.google.com/']
-    }, (removed) => {
-      if (removed) {
-        // The permissions have been removed.
-      } else {
-        // The permissions have not been removed (e.g., you tried to remove
-        // required permissions).
-      }
-    });
+```javascript
+browser.permissions.remove({
+  permissions: ['tabs'],
+  origins: ['https://www.google.com/']
+}, (removed) => {
+  if (removed) {
+    // The permissions have been removed.
+  } else {
+    // The permissions have not been removed (e.g., you tried to remove
+    // required permissions).
+  }
+});
+```
 
 <br />
 
@@ -146,7 +156,7 @@ calling `permissions.request()` usually adds the permission back without prompti
 
 - origins string\[\] optional
 
-  The list of host permissions, including those specified in the `optional_permissions` or `permissions` keys in the manifest, and those associated with [Content Scripts](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts).
+  The list of host permissions, including those specified in the `optional_permissions` or `permissions` keys in the manifest, and those associated with [Content Scripts](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts.md.txt).
 - permissions string\[\] optional
 
   List of named permissions (does not include hosts or origins).
@@ -194,7 +204,7 @@ Checks if the extension has the specified permissions.
 
 #### Parameters
 
-- permissions [Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions#type-Permissions)
+- permissions [Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions.md.txt#type-Permissions)
 
 #### Returns
 
@@ -204,14 +214,14 @@ Checks if the extension has the specified permissions.
 ### getAll()
 
 ```typescript
-browser.permissions.getAll(): Promise<https://developer.chrome.com/docs/extensions/reference/api/permissions#type-Permissions>
+browser.permissions.getAll(): Promise<Permissions>
 ```
 
 Gets the extension's current set of permissions.
 
 #### Returns
 
-- Promise\<[Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions#type-Permissions)\>
+- Promise\<[Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions.md.txt#type-Permissions)\>
   Chrome 96+ browser.\* since Chrome 148
 
 ### remove()
@@ -226,7 +236,7 @@ Removes access to the specified permissions. If there are any problems removing 
 
 #### Parameters
 
-- permissions [Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions#type-Permissions)
+- permissions [Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions.md.txt#type-Permissions)
 
 #### Returns
 
@@ -274,7 +284,7 @@ Requests access to the specified permissions, displaying a prompt to the user if
 
 #### Parameters
 
-- permissions [Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions#type-Permissions)
+- permissions [Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions.md.txt#type-Permissions)
 
 #### Returns
 
@@ -306,7 +316,7 @@ Fired when the extension acquires new permissions.
 
   <br />
 
-  - permissions [Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions#type-Permissions)
+  - permissions [Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions.md.txt#type-Permissions)
 
 ### onRemoved
 
@@ -331,6 +341,6 @@ Fired when access to permissions has been removed from the extension.
 
   <br />
 
-  - permissions [Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions#type-Permissions)
+  - permissions [Permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions.md.txt#type-Permissions)
 
 <br />

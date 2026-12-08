@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-The `chrome.management` API provides ways to manage installed apps and extensions.
+The `browser.management` API provides ways to manage installed apps and extensions.
 
 <br />
 
@@ -16,24 +18,26 @@ The `chrome.management` API provides ways to manage installed apps and extension
 
 <br />
 
-You must declare the "management" permission in the [extension manifest](https://developer.chrome.com/docs/extensions/reference/manifest) to use the management
+You must declare the "management" permission in the [extension manifest](https://developer.chrome.com/docs/extensions/reference/manifest.md.txt) to use the management
 API. For example:
 
-    {
-      "name": "My extension",
-      ...
-      "permissions": [
-        "management"
-      ],
-      ...
-    }
+```json
+{
+  "name": "My extension",
+  ...
+  "permissions": [
+    "management"
+  ],
+  ...
+}
+```
 
 <br />
 
 <br />
 
-[`management.getPermissionWarningsByManifest()`](https://developer.chrome.com/docs/extensions/reference/api/management#method-getPermissionWarningsByManifest), [`management.uninstallSelf()`](https://developer.chrome.com/docs/extensions/reference/api/management#method-uninstallSelf), and
-[`management.getSelf()`](https://developer.chrome.com/docs/extensions/reference/api/management#method-getSelf) do not require the management permission.
+[`management.getPermissionWarningsByManifest()`](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#method-getPermissionWarningsByManifest), [`management.uninstallSelf()`](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#method-uninstallSelf), and
+[`management.getSelf()`](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#method-getSelf) do not require the management permission.
 
 <br />
 
@@ -61,13 +65,13 @@ Information about an installed extension, app, or theme.
 - appLaunchUrl string optional
 
   The launch url (only present for apps).
-- availableLaunchTypes [LaunchType](https://developer.chrome.com/docs/extensions/reference/api/management#type-LaunchType)\[\] optional
+- availableLaunchTypes [LaunchType](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-LaunchType)\[\] optional
 
   The currently available launch types (only present for apps).
 - description string
 
   The description of this extension, app, or theme.
-- disabledReason [ExtensionDisabledReason](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionDisabledReason) optional
+- disabledReason [ExtensionDisabledReason](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionDisabledReason) optional
 
   A reason the item is disabled.
 - enabled boolean
@@ -79,24 +83,24 @@ Information about an installed extension, app, or theme.
 - hostPermissions string\[\]
 
   Returns a list of host based permissions.
-- icons [IconInfo](https://developer.chrome.com/docs/extensions/reference/api/management#type-IconInfo)\[\] optional
+- icons [IconInfo](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-IconInfo)\[\] optional
 
-  A list of icon information. Note that this just reflects what was declared in the manifest, and the actual image at that url may be larger or smaller than what was declared, so you might consider using explicit width and height attributes on img tags referencing these images. See the [manifest documentation on icons](https://developer.chrome.com/docs/extensions/reference/manifest/icons) for more details.
+  A list of icon information. Note that this just reflects what was declared in the manifest, and the actual image at that url may be larger or smaller than what was declared, so you might consider using explicit width and height attributes on img tags referencing these images. See the [manifest documentation on icons](https://developer.chrome.com/docs/extensions/reference/manifest/icons.md.txt) for more details.
 - id string
 
   The extension's unique identifier.
-- installType [ExtensionInstallType](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInstallType)
+- installType [ExtensionInstallType](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInstallType)
 
   How the extension was installed.
 - isApp boolean
   Deprecated
 
-  Please use [`management.ExtensionInfo.type`](https://developer.chrome.com/docs/extensions/reference/api/management#property-ExtensionInfo-type).
+  Please use [`management.ExtensionInfo.type`](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#property-ExtensionInfo-type).
 
   <br />
 
   True if this is an app.
-- launchType [LaunchType](https://developer.chrome.com/docs/extensions/reference/api/management#type-LaunchType) optional
+- launchType [LaunchType](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-LaunchType) optional
 
   The app launch type (only present for apps).
 - mayDisable boolean
@@ -121,7 +125,7 @@ Information about an installed extension, app, or theme.
 - shortName string
 
   A short version of the name of this extension, app, or theme.
-- type [ExtensionType](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionType)
+- type [ExtensionType](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionType)
 
   The type of this extension, app, or theme.
 - updateUrl string optional
@@ -129,11 +133,11 @@ Information about an installed extension, app, or theme.
   The update URL of this extension, app, or theme.
 - version string
 
-  The [version](https://developer.chrome.com/docs/extensions/reference/manifest/version) of this extension, app, or theme.
+  The [version](https://developer.chrome.com/docs/extensions/reference/manifest/version.md.txt) of this extension, app, or theme.
 - versionName string optional
   Chrome 50+ browser.\* since Chrome 148
 
-  The [version name](https://developer.chrome.com/docs/extensions/reference/manifest/version#version_name) of this extension, app, or theme if the manifest specified one.
+  The [version name](https://developer.chrome.com/docs/extensions/reference/manifest/version.md.txt#version_name) of this extension, app, or theme if the manifest specified one.
 
 ### ExtensionInstallType
 
@@ -227,7 +231,7 @@ Display options to create shortcuts for an app. On Mac, only packaged app shortc
 
 - id string
 
-  This should be the id from an app item of [`management.ExtensionInfo`](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo).
+  This should be the id from an app item of [`management.ExtensionInfo`](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo).
 
 #### Returns
 
@@ -240,7 +244,7 @@ Display options to create shortcuts for an app. On Mac, only packaged app shortc
 browser.management.generateAppForLink(
   url: string,
   title: string,
-): Promise<https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo>
+): Promise<ExtensionInfo>
 ```
 
 Generate an app for a URL. Returns the generated bookmark app.
@@ -256,7 +260,7 @@ Generate an app for a URL. Returns the generated bookmark app.
 
 #### Returns
 
-- Promise\<[ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo)\>
+- Promise\<[ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo)\>
   Chrome 88+ browser.\* since Chrome 148
 
 ### get()
@@ -264,7 +268,7 @@ Generate an app for a URL. Returns the generated bookmark app.
 ```typescript
 browser.management.get(
   id: string,
-): Promise<https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo>
+): Promise<ExtensionInfo>
 ```
 
 Returns information about the installed extension, app, or theme that has the given ID.
@@ -273,24 +277,24 @@ Returns information about the installed extension, app, or theme that has the gi
 
 - id string
 
-  The ID from an item of [`management.ExtensionInfo`](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo).
+  The ID from an item of [`management.ExtensionInfo`](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo).
 
 #### Returns
 
-- Promise\<[ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo)\>
+- Promise\<[ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo)\>
   Chrome 88+ browser.\* since Chrome 148
 
 ### getAll()
 
 ```typescript
-browser.management.getAll(): Promise<https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo[]>
+browser.management.getAll(): Promise<ExtensionInfo[]>
 ```
 
 Returns a list of information about installed extensions and apps.
 
 #### Returns
 
-- Promise\<[ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo)\[\]\>
+- Promise\<[ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo)\[\]\>
   Chrome 88+ browser.\* since Chrome 148
 
 ### getPermissionWarningsById()
@@ -338,14 +342,14 @@ Returns a list of [permission warnings](https://developer.chrome.com/extensions/
 ### getSelf()
 
 ```typescript
-browser.management.getSelf(): Promise<https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo>
+browser.management.getSelf(): Promise<ExtensionInfo>
 ```
 
 Returns information about the calling extension, app, or theme. Note: This function can be used without requesting the 'management' permission in the manifest.
 
 #### Returns
 
-- Promise\<[ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo)\>
+- Promise\<[ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo)\>
   Chrome 88+ browser.\* since Chrome 148
 
 ### installReplacementWebApp()
@@ -399,7 +403,7 @@ Enables or disables an app or extension. In most cases this function must be cal
 
 - id string
 
-  This should be the id from an item of [`management.ExtensionInfo`](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo).
+  This should be the id from an item of [`management.ExtensionInfo`](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo).
 - enabled boolean
 
   Whether this item should be enabled or disabled.
@@ -424,10 +428,10 @@ Set the launch type of an app.
 
 - id string
 
-  This should be the id from an app item of [`management.ExtensionInfo`](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo).
-- launchType [LaunchType](https://developer.chrome.com/docs/extensions/reference/api/management#type-LaunchType)
+  This should be the id from an app item of [`management.ExtensionInfo`](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo).
+- launchType [LaunchType](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-LaunchType)
 
-  The target launch type. Always check and make sure this launch type is in [`ExtensionInfo.availableLaunchTypes`](https://developer.chrome.com/docs/extensions/reference/api/management#property-ExtensionInfo-availableLaunchTypes), because the available launch types vary on different platforms and configurations.
+  The target launch type. Always check and make sure this launch type is in [`ExtensionInfo.availableLaunchTypes`](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#property-ExtensionInfo-availableLaunchTypes), because the available launch types vary on different platforms and configurations.
 
 #### Returns
 
@@ -449,8 +453,8 @@ Uninstalls a currently installed app or extension. Note: This function does not 
 
 - id string
 
-  This should be the id from an item of [`management.ExtensionInfo`](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo).
-- options [UninstallOptions](https://developer.chrome.com/docs/extensions/reference/api/management#type-UninstallOptions) optional
+  This should be the id from an item of [`management.ExtensionInfo`](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo).
+- options [UninstallOptions](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-UninstallOptions) optional
 
 #### Returns
 
@@ -469,7 +473,7 @@ Uninstalls the calling extension. Note: This function can be used without reques
 
 #### Parameters
 
-- options [UninstallOptions](https://developer.chrome.com/docs/extensions/reference/api/management#type-UninstallOptions) optional
+- options [UninstallOptions](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-UninstallOptions) optional
 
 #### Returns
 
@@ -501,7 +505,7 @@ Fired when an app or extension has been disabled.
 
   <br />
 
-  - info [ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo)
+  - info [ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo)
 
 ### onEnabled
 
@@ -526,7 +530,7 @@ Fired when an app or extension has been enabled.
 
   <br />
 
-  - info [ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo)
+  - info [ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo)
 
 ### onInstalled
 
@@ -551,7 +555,7 @@ Fired when an app or extension has been installed.
 
   <br />
 
-  - info [ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management#type-ExtensionInfo)
+  - info [ExtensionInfo](https://developer.chrome.com/docs/extensions/reference/api/management.md.txt#type-ExtensionInfo)
 
 ### onUninstalled
 

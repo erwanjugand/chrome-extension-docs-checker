@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 Settings overrides are a way for extensions to override selected Chrome settings. The API is
 available on Windows and Mac in all current versions of Chrome.
 

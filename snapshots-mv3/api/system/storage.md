@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-Use the `chrome.system.storage` API to query storage device information and be notified when a removable storage device is attached and detached.
+Use the `browser.system.storage` API to query storage device information and be notified when a removable storage device is attached and detached.
 
 <br />
 
@@ -63,7 +65,7 @@ The ejection command failed.
 - name string
 
   The name of the storage unit.
-- type [StorageUnitType](https://developer.chrome.com/docs/extensions/reference/api/system/storage#type-StorageUnitType)
+- type [StorageUnitType](https://developer.chrome.com/docs/extensions/reference/api/system/storage.md.txt#type-StorageUnitType)
 
   The media type of the storage unit.
 
@@ -87,7 +89,7 @@ The storage type is unknown.
 ```typescript
 browser.system.storage.ejectDevice(
   id: string,
-): Promise<https://developer.chrome.com/docs/extensions/reference/api/system/storage#type-EjectDeviceResultCode>
+): Promise<EjectDeviceResultCode>
 ```
 
 Ejects a removable storage device.
@@ -98,7 +100,7 @@ Ejects a removable storage device.
 
 #### Returns
 
-- Promise\<[EjectDeviceResultCode](https://developer.chrome.com/docs/extensions/reference/api/system/storage#type-EjectDeviceResultCode)\>
+- Promise\<[EjectDeviceResultCode](https://developer.chrome.com/docs/extensions/reference/api/system/storage.md.txt#type-EjectDeviceResultCode)\>
   Chrome 91+ browser.\* since Chrome 148
 
 ### getAvailableCapacity()
@@ -108,7 +110,7 @@ Dev channel
 ```typescript
 browser.system.storage.getAvailableCapacity(
   id: string,
-): Promise<https://developer.chrome.com/docs/extensions/reference/api/system/storage#type-StorageAvailableCapacityInfo>
+): Promise<StorageAvailableCapacityInfo>
 ```
 
 Get the available capacity of a specified `id` storage device. The `id` is the transient device ID from StorageUnitInfo.
@@ -119,19 +121,19 @@ Get the available capacity of a specified `id` storage device. The `id` is the t
 
 #### Returns
 
-- Promise\<[StorageAvailableCapacityInfo](https://developer.chrome.com/docs/extensions/reference/api/system/storage#type-StorageAvailableCapacityInfo)\>
+- Promise\<[StorageAvailableCapacityInfo](https://developer.chrome.com/docs/extensions/reference/api/system/storage.md.txt#type-StorageAvailableCapacityInfo)\>
 
 ### getInfo()
 
 ```typescript
-browser.system.storage.getInfo(): Promise<https://developer.chrome.com/docs/extensions/reference/api/system/storage#type-StorageUnitInfo[]>
+browser.system.storage.getInfo(): Promise<StorageUnitInfo[]>
 ```
 
 Get the storage information from the system. The argument passed to the callback is an array of StorageUnitInfo objects.
 
 #### Returns
 
-- Promise\<[StorageUnitInfo](https://developer.chrome.com/docs/extensions/reference/api/system/storage#type-StorageUnitInfo)\[\]\>
+- Promise\<[StorageUnitInfo](https://developer.chrome.com/docs/extensions/reference/api/system/storage.md.txt#type-StorageUnitInfo)\[\]\>
   Chrome 91+ browser.\* since Chrome 148
 
 ## Events
@@ -159,7 +161,7 @@ Fired when a new removable storage is attached to the system.
 
   <br />
 
-  - info [StorageUnitInfo](https://developer.chrome.com/docs/extensions/reference/api/system/storage#type-StorageUnitInfo)
+  - info [StorageUnitInfo](https://developer.chrome.com/docs/extensions/reference/api/system/storage.md.txt#type-StorageUnitInfo)
 
 ### onDetached
 

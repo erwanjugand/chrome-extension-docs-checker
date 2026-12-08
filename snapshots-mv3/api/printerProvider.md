@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-The `chrome.printerProvider` API exposes events used by print manager to query printers controlled by extensions, to query their capabilities and to submit print jobs to these printers.
+The `browser.printerProvider` API exposes events used by print manager to query printers controlled by extensions, to query their capabilities and to submit print jobs to these printers.
 
 <br />
 
@@ -46,7 +48,7 @@ Chrome 44+ browser.\* since Chrome 148
 
 ### PrintError
 
-Error codes returned in response to [`onPrintRequested`](https://developer.chrome.com/docs/extensions/reference/api/printerProvider#event-onPrintRequested) event.
+Error codes returned in response to [`onPrintRequested`](https://developer.chrome.com/docs/extensions/reference/api/printerProvider.md.txt#event-onPrintRequested) event.
 
 #### Enum
 
@@ -158,7 +160,7 @@ Event fired when print manager requests printers provided by extensions.
 
     <br />
 
-    - printerInfo [PrinterInfo](https://developer.chrome.com/docs/extensions/reference/api/printerProvider#type-PrinterInfo)\[\]
+    - printerInfo [PrinterInfo](https://developer.chrome.com/docs/extensions/reference/api/printerProvider.md.txt#type-PrinterInfo)\[\]
 
 ### onGetUsbPrinterInfoRequested
 
@@ -172,7 +174,7 @@ browser.printerProvider.onGetUsbPrinterInfoRequested.addListener(
 
 Event fired when print manager requests information about a USB device that may be a printer.
 
-*Note:* An application should not rely on this event being fired more than once per device. If a connected device is supported it should be returned in the [`onGetPrintersRequested`](https://developer.chrome.com/docs/extensions/reference/api/printerProvider#event-onGetPrintersRequested) event.
+*Note:* An application should not rely on this event being fired more than once per device. If a connected device is supported it should be returned in the [`onGetPrintersRequested`](https://developer.chrome.com/docs/extensions/reference/api/printerProvider.md.txt#event-onGetPrintersRequested) event.
 
 #### Parameters
 
@@ -199,7 +201,7 @@ Event fired when print manager requests information about a USB device that may 
 
     <br />
 
-    - printerInfo [PrinterInfo](https://developer.chrome.com/docs/extensions/reference/api/printerProvider#type-PrinterInfo) optional
+    - printerInfo [PrinterInfo](https://developer.chrome.com/docs/extensions/reference/api/printerProvider.md.txt#type-PrinterInfo) optional
 
 ### onPrintRequested
 
@@ -224,7 +226,7 @@ Event fired when print manager requests printing.
 
   <br />
 
-  - printJob [PrintJob](https://developer.chrome.com/docs/extensions/reference/api/printerProvider#type-PrintJob)
+  - printJob [PrintJob](https://developer.chrome.com/docs/extensions/reference/api/printerProvider.md.txt#type-PrintJob)
   - resultCallback function
 
 
@@ -236,6 +238,6 @@ Event fired when print manager requests printing.
 
     <br />
 
-    - result [PrintError](https://developer.chrome.com/docs/extensions/reference/api/printerProvider#type-PrintError)
+    - result [PrintError](https://developer.chrome.com/docs/extensions/reference/api/printerProvider.md.txt#type-PrintError)
 
 <br />

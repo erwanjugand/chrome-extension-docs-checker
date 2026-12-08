@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-Use the `chrome.publicSuffix` API to query the browser's Public Suffix List (PSL).
+Use the `browser.publicSuffix` API to query the browser's Public Suffix List (PSL).
 
 <br />
 
@@ -54,7 +56,7 @@ The encoding to use for returned domains.
 - allowUnknownSuffix boolean optional
 
   Whether unknown TLDs should be considered as a public suffix. For example, for non-public hostnames like `printer.internal-network`. Defaults to false.
-- encoding [DomainEncoding](https://developer.chrome.com/docs/extensions/reference/api/publicSuffix#type-DomainEncoding) optional
+- encoding [DomainEncoding](https://developer.chrome.com/docs/extensions/reference/api/publicSuffix.md.txt#type-DomainEncoding) optional
 
   The encoding to use for the returned domain. Defaults to "punycode", but pass "display" if displaying the domain to the user. Generally, "display" will use Unicode, except in cases where that would be unsafe due to ["Unicode confusables"](https://www.unicode.org/reports/tr39/#Confusable_Detection).
 
@@ -74,7 +76,7 @@ Gets the registrable domain for `hostname`, if any.
 #### Parameters
 
 - hostname string
-- options [DomainOptions](https://developer.chrome.com/docs/extensions/reference/api/publicSuffix#type-DomainOptions) optional
+- options [DomainOptions](https://developer.chrome.com/docs/extensions/reference/api/publicSuffix.md.txt#type-DomainOptions) optional
 
 #### Returns
 

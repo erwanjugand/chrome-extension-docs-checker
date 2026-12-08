@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-The `chrome.debugger` API serves as an alternate transport for Chrome's [remote debugging protocol](https://developer.chrome.com/devtools/docs/debugger-protocol). Use `chrome.debugger` to attach to one or more tabs to instrument network interaction, debug JavaScript, mutate the DOM and CSS, and more. Use the [`Debuggee`](https://developer.chrome.com/docs/extensions/reference/api/debugger#type-Debuggee) property `tabId` to target tabs with `sendCommand` and route events by `tabId` from `onEvent` callbacks.
+The `chrome.debugger` API serves as an alternate transport for Chrome's [remote debugging protocol](https://developer.chrome.com/devtools/docs/debugger-protocol). Use `chrome.debugger` to attach to one or more tabs to instrument network interaction, debug JavaScript, mutate the DOM and CSS, and more. Use the [`Debuggee`](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#type-Debuggee) property `tabId` to target tabs with `sendCommand` and route events by `tabId` from `onEvent` callbacks.
 
 <br />
 
@@ -18,14 +20,19 @@ The `chrome.debugger` API serves as an alternate transport for Chrome's [remote 
 
 You must declare the `"debugger"` permission in your extension's manifest to use this API.
 
-    {
-      "name": "My extension",
-      ...
-      "permissions": [
-        "debugger",
-      ],
-      ...
-    }
+```json
+{
+  "name": "My extension",
+  ...
+  "permissions": [
+    "debugger",
+  ],
+  ...
+}
+```
+
+> [!NOTE]
+> **Note:** When your extension attaches to a debugging target, Chrome displays a warning bar in every browser window in the current profile. Users can dismiss the bar only by clicking **Cancel**, which ends the debugging session. The bar reappears when your extension starts another debugging session.
 
 ### Enterprise policy restrictions
 
@@ -33,7 +40,7 @@ Enterprise administrators can use the `runtime_blocked_hosts` field of the
 [`ExtensionSettings`](https://support.google.com/chrome/a/answer/9867568?p=Configure_ExtensionSettings_policy) policy to block an
 extension from accessing specific hosts, unless those hosts are also listed in `runtime_allowed_hosts`.
 
-Calling [`browser.debugger.attach()`](https://developer.chrome.com/docs/extensions/reference/api/debugger#method-attach) fails with the error
+Calling [`browser.debugger.attach()`](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#method-attach) fails with the error
 `"This page cannot be scripted due to an ExtensionsSettings policy."` if the URL of the target, or of any frame in it, matches
 `runtime_blocked_hosts`. If an attached target, or any frame in it, navigates to a blocked host, Chrome detaches the debugger.
 
@@ -83,7 +90,7 @@ To attach to all frames, you need to handle each type of frame separately:
 - Listen for the `Runtime.executionContextCreated` event to identify new
   execution contexts associated with same process frames.
 
-- Follow the steps to [attach to related targets](https://developer.chrome.com/docs/extensions/reference/api/debugger#attach_to_related_targets) to
+- Follow the steps to [attach to related targets](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#attach_to_related_targets) to
   identify out-of-process frames.
 
 ### Attach to related targets
@@ -100,26 +107,30 @@ identify the child target you would like to send a command to.
 To automatically attach to out of process child frames, first add a listener for
 the `Target.attachedToTarget` event:
 
-    browser.debugger.onEvent.addListener((source, method, params) => {
-      if (method === "Target.attachedToTarget") {
-        // `source` identifies the parent session, but we need to construct a new
-        // identifier for the child session
-        const session = { ...source, sessionId: params.sessionId };
+```javascript
+browser.debugger.onEvent.addListener((source, method, params) => {
+  if (method === "Target.attachedToTarget") {
+    // `source` identifies the parent session, but we need to construct a new
+    // identifier for the child session
+    const session = { ...source, sessionId: params.sessionId };
 
-        // Call any needed CDP commands for the child session
-        await browser.debugger.sendCommand(session, "Runtime.enable");
-      }
-    });
+    // Call any needed CDP commands for the child session
+    await browser.debugger.sendCommand(session, "Runtime.enable");
+  }
+});
+```
 
 Then, enable [auto attach](https://chromedevtools.github.io/devtools-protocol/tot/Target/#method-setAutoAttach) by sending the `Target.setAutoAttach` command with
 the `flatten` option set to `true`:
 
-    await browser.debugger.sendCommand({ tabId }, "Target.setAutoAttach", {
-      autoAttach: true,
-      waitForDebuggerOnStart: false,
-      flatten: true,
-      filter: [{ type: "iframe", exclude: false }]
-    });
+```javascript
+await browser.debugger.sendCommand({ tabId }, "Target.setAutoAttach", {
+  autoAttach: true,
+  waitForDebuggerOnStart: false,
+  flatten: true,
+  filter: [{ type: "iframe", exclude: false }]
+});
+```
 
 Auto-attach only attaches to frames the target is aware of, which is limited to
 frames which are immediate children of a frame associated with it. For example,
@@ -157,7 +168,7 @@ Debuggee identifier. Either tabId, extensionId or targetId must be specified
 
 Chrome 125+ browser.\* since Chrome 148
 
-Debugger session identifier. One of tabId, extensionId or targetId must be specified. Additionally, an optional sessionId can be provided. If sessionId is specified for arguments sent from [`onEvent`](https://developer.chrome.com/docs/extensions/reference/api/debugger#event-onEvent), it means the event is coming from a child protocol session within the root debuggee session. If sessionId is specified when passed to [`sendCommand`](https://developer.chrome.com/docs/extensions/reference/api/debugger#method-sendCommand), it targets a child protocol session within the root debuggee session.
+Debugger session identifier. One of tabId, extensionId or targetId must be specified. Additionally, an optional sessionId can be provided. If sessionId is specified for arguments sent from [`onEvent`](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#event-onEvent), it means the event is coming from a child protocol session within the root debuggee session. If sessionId is specified when passed to [`sendCommand`](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#method-sendCommand), it targets a child protocol session within the root debuggee session.
 
 #### Properties
 
@@ -211,7 +222,7 @@ Debug target information
 - title string
 
   Target page title.
-- type [TargetInfoType](https://developer.chrome.com/docs/extensions/reference/api/debugger#type-TargetInfoType)
+- type [TargetInfoType](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#type-TargetInfoType)
 
   Target type.
 - url string
@@ -248,7 +259,7 @@ Attaches debugger to the given target.
 
 #### Parameters
 
-- target [Debuggee](https://developer.chrome.com/docs/extensions/reference/api/debugger#type-Debuggee)
+- target [Debuggee](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#type-Debuggee)
 
   Debugging target to which you want to attach.
 - requiredVersion string
@@ -274,7 +285,7 @@ Detaches debugger from the given target.
 
 #### Parameters
 
-- target [Debuggee](https://developer.chrome.com/docs/extensions/reference/api/debugger#type-Debuggee)
+- target [Debuggee](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#type-Debuggee)
 
   Debugging target from which you want to detach.
 
@@ -288,14 +299,14 @@ Detaches debugger from the given target.
 ### getTargets()
 
 ```typescript
-browser.debugger.getTargets(): Promise<https://developer.chrome.com/docs/extensions/reference/api/debugger#type-TargetInfo[]>
+browser.debugger.getTargets(): Promise<TargetInfo[]>
 ```
 
 Returns the list of available debug targets.
 
 #### Returns
 
-- Promise\<[TargetInfo](https://developer.chrome.com/docs/extensions/reference/api/debugger#type-TargetInfo)\[\]\>
+- Promise\<[TargetInfo](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#type-TargetInfo)\[\]\>
   Chrome 96+ browser.\* since Chrome 148
 
 ### sendCommand()
@@ -312,7 +323,7 @@ Sends given command to the debugging target.
 
 #### Parameters
 
-- target [DebuggerSession](https://developer.chrome.com/docs/extensions/reference/api/debugger#type-DebuggerSession)
+- target [DebuggerSession](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#type-DebuggerSession)
 
   Debugging target to which you want to send the command.
 - method string
@@ -354,8 +365,8 @@ Fired when browser terminates debugging session for the tab. This happens when e
 
   <br />
 
-  - source [Debuggee](https://developer.chrome.com/docs/extensions/reference/api/debugger#type-Debuggee)
-  - reason [DetachReason](https://developer.chrome.com/docs/extensions/reference/api/debugger#type-DetachReason)
+  - source [Debuggee](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#type-Debuggee)
+  - reason [DetachReason](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#type-DetachReason)
 
 ### onEvent
 
@@ -380,7 +391,7 @@ Fired whenever debugging target issues instrumentation event.
 
   <br />
 
-  - source [DebuggerSession](https://developer.chrome.com/docs/extensions/reference/api/debugger#type-DebuggerSession)
+  - source [DebuggerSession](https://developer.chrome.com/docs/extensions/reference/api/debugger.md.txt#type-DebuggerSession)
   - method string
   - params object optional
 

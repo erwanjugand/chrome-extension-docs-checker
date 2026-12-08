@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 Web-accessible resources are files inside an extension that can be accessed by web pages or other
 extensions. Extensions typically use this feature to expose images or other assets that need to be
 loaded in web pages, but any asset included in an extension's bundle can be made web accessible.

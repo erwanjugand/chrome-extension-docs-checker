@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 An optional manifest key containing a string that defines which versions of
 Chrome are able to install the extension. The value set for this string must be
 a substring of an existing Chrome browser version string. Use a full version

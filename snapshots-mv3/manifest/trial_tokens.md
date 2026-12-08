@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 An array of [trial tokens](https://googlechrome.github.io/OriginTrials/explainer.html#trial-tokens) to enable [Origin Trial](https://googlechrome.github.io/OriginTrials/developer-guide.html) and Deprecation Trial features in extension contexts. You can browse and register for active trials on the [active trials](https://developer.chrome.com/docs/extensions/reference/manifest/active-trials) page.
 
 To participate in multiple trials simultaneously, include each token as a separate array entry.

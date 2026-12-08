@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 The `"content_scripts"` key specifies a statically loaded JavaScript or CSS file to be used every time a page is opened that matches a certain [URL pattern](https://developer.chrome.com/docs/extensions/mv3/match_patterns). Extensions can also inject content scripts programmatically, see [Injecting Scripts](https://developer.chrome.com/docs/extensions/mv3/content_scripts) for details.
 
 ## Manifest

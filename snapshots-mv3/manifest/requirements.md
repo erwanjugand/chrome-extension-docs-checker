@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 Technologies required by the extension. Hosting sites such as the Chrome Web Store may use this list
 to dissuade users from installing extensions that will not work on their computer. Additional requirements checks may be added in
 the future.

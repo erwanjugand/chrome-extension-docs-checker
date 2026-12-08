@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 The `event_rules` manifest property provides a mechanism to add rules that intercept, block, or
 modify web requests in-flight using [declarativeWebRequest](https://developer.chrome.com/docs/extensions/mv2/reference/declarativeWebRequest.md.txt) or take actions depending on the
 content of a page, without requiring permission to read the page's content using

@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 Unlike the `local` and `sync` storage areas, the `managed` storage area requires its structure to be
 declared as [JSON Schema](https://tools.ietf.org/html/draft-zyp-json-schema-03) and is strictly validated by Chrome. This schema must be stored in a
 file indicated by the `"managed_schema"` property of the `"storage"` manifest key and declares the

@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 The `"externally_connectable"` manifest property declares which extensions and web pages can
 connect to your extension using [`runtime.connect()`](https://developer.chrome.com/docs/extensions/reference/runtime#method-connect) and [`runtime.sendMessage()`](https://developer.chrome.com/docs/extensions/reference/runtime#method-sendMessage).
 

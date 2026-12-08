@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-Use the `chrome.idle` API to detect when the machine's idle state changes.
+Use the `browser.idle` API to detect when the machine's idle state changes.
 
 <br />
 
@@ -19,14 +21,16 @@ Use the `chrome.idle` API to detect when the machine's idle state changes.
 You must declare the `"idle"` permission in your extension's manifest to use the idle API. For
 example:
 
-    {
-      "name": "My extension",
-      ...
-      "permissions": [
-        "idle"
-      ],
-      ...
-    }
+```json
+{
+  "name": "My extension",
+  ...
+  "permissions": [
+    "idle"
+  ],
+  ...
+}
+```
 
 <br />
 
@@ -70,7 +74,7 @@ Gets the time, in seconds, it takes until the screen is locked automatically whi
 ```typescript
 browser.idle.queryState(
   detectionIntervalInSeconds: number,
-): Promise<https://developer.chrome.com/docs/extensions/reference/api/idle#type-IdleState>
+): Promise<IdleState>
 ```
 
 Returns "locked" if the system is locked, "idle" if the user has not generated any input for a specified number of seconds, or "active" otherwise.
@@ -83,7 +87,7 @@ Returns "locked" if the system is locked, "idle" if the user has not generated a
 
 #### Returns
 
-- Promise\<[IdleState](https://developer.chrome.com/docs/extensions/reference/api/idle#type-IdleState)\>
+- Promise\<[IdleState](https://developer.chrome.com/docs/extensions/reference/api/idle.md.txt#type-IdleState)\>
   Chrome 116+ browser.\* since Chrome 148
 
 ### setDetectionInterval()
@@ -127,6 +131,6 @@ Fired when the system changes to an active, idle or locked state. The event fire
 
   <br />
 
-  - newState [IdleState](https://developer.chrome.com/docs/extensions/reference/api/idle#type-IdleState)
+  - newState [IdleState](https://developer.chrome.com/docs/extensions/reference/api/idle.md.txt#type-IdleState)
 
 <br />

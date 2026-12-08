@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-Use the `chrome.alarms` API to schedule code to run periodically or at a specified time in the future.
+Use the `browser.alarms` API to schedule code to run periodically or at a specified time in the future.
 
 <br />
 
@@ -20,16 +22,18 @@ Use the `chrome.alarms` API to schedule code to run periodically or at a specifi
 
 <br />
 
-To use the `browser.alarms` API, declare the `"alarms"` permission in the [manifest](https://developer.chrome.com/docs/extensions/reference/manifest):
+To use the `browser.alarms` API, declare the `"alarms"` permission in the [manifest](https://developer.chrome.com/docs/extensions/reference/manifest.md.txt):
 
-    {
-      "name": "My extension",
-      ...
-      "permissions": [
-        "alarms"
-      ],
-      ...
-    }
+```json
+{
+  "name": "My extension",
+  ...
+  "permissions": [
+    "alarms"
+  ],
+  ...
+}
+```
 
 ## Concepts and usage
 
@@ -45,21 +49,23 @@ any time that has already elapsed since the alarm was originally set to run.
 
 ### Persistence
 
-You can control the persistence of an alarm at creation time using the [`persistAcrossSessions`](https://developer.chrome.com/docs/extensions/reference/api/alarms#property-Alarm-persistAcrossSessions) flag. This can be set to `true` (persists until the extension updates) or `false` (cleared if the extension is reloaded or the browser restarts, and whenever the extension updates).
+You can control the persistence of an alarm at creation time using the [`persistAcrossSessions`](https://developer.chrome.com/docs/extensions/reference/api/alarms.md.txt#property-Alarm-persistAcrossSessions) flag. This can be set to `true` (persists until the extension updates) or `false` (cleared if the extension is reloaded or the browser restarts, and whenever the extension updates).
 
 #### Other browsers and earlier versions of Chrome
 
 This property is not supported in other browsers ([issue](https://github.com/w3c/webextensions/issues/406)) or in versions of Chrome before Chrome 150, where the behavior can be unpredictable. Consequently, it is best to make sure important alarms exists each time your service worker starts up. For example:
 
-    async function checkAlarmState() {
-      const alarm = await browser.alarms.get("my-alarm");
+```javascript
+async function checkAlarmState() {
+  const alarm = await browser.alarms.get("my-alarm");
 
-      if (!alarm) {
-        await browser.alarms.create("my-alarm", { periodInMinutes: 1 });
-      }
-    }
+  if (!alarm) {
+    await browser.alarms.create("my-alarm", { periodInMinutes: 1 });
+  }
+}
 
-    checkAlarmState();
+checkAlarmState();
+```
 
 If your alarm is created dynamically based on user action, you may want to store that an alarm was created elsewhere so you know to recreate it if needed.
 
@@ -75,26 +81,30 @@ The following example sets an alarm in the service worker when a new version of 
 
 service-worker.js:
 
-    browser.runtime.onInstalled.addListener(async ({ reason }) => {
-      // Create an alarm so we have something to look at in the demo
-      await browser.alarms.create('demo-default-alarm', {
-        delayInMinutes: 1,
-        periodInMinutes: 1,
-        persistAcrossSessions: true
-      });
-    });
+```javascript
+browser.runtime.onInstalled.addListener(async ({ reason }) => {
+  // Create an alarm so we have something to look at in the demo
+  await browser.alarms.create('demo-default-alarm', {
+    delayInMinutes: 1,
+    periodInMinutes: 1,
+    persistAcrossSessions: true
+  });
+});
+```
 
 ### Respond to an alarm
 
-The following example sets the [action toolbar icon](https://developer.chrome.com/docs/extensions/reference/api/action#icon) based on the name of the alarm that went off.
+The following example sets the [action toolbar icon](https://developer.chrome.com/docs/extensions/reference/api/action.md.txt#icon) based on the name of the alarm that went off.
 
 service-worker.js:
 
-    browser.alarms.onAlarm.addListener((alarm) => {
-      browser.action.setIcon({
-        path: getIconPath(alarm.name),
-      });
-    });
+```javascript
+browser.alarms.onAlarm.addListener((alarm) => {
+  browser.action.setIcon({
+    path: getIconPath(alarm.name),
+  });
+});
+```
 
 <br />
 
@@ -166,15 +176,17 @@ Clears the alarm with the given name.
 ### clearAll()
 
 ```typescript
-browser.alarms.clearAll(): Promise<boolean | undefined>
+browser.alarms.clearAll(): Promise<void>
 ```
 
 Clears all alarms.
 
 #### Returns
 
-- Promise\<boolean \| undefined\>
+- Promise\<void\>
   Chrome 91+ browser.\* since Chrome 148
+
+  Promise that resolves when all alarms have been cleared.
 
 ### create()
 
@@ -194,7 +206,7 @@ In order to reduce the load on the user's machine, Chrome limits alarms to at mo
 - name string optional
 
   Optional name to identify this alarm. Defaults to the empty string.
-- alarmInfo [AlarmCreateInfo](https://developer.chrome.com/docs/extensions/reference/api/alarms#type-AlarmCreateInfo)
+- alarmInfo [AlarmCreateInfo](https://developer.chrome.com/docs/extensions/reference/api/alarms.md.txt#type-AlarmCreateInfo)
 
   Describes when the alarm should fire. The initial time must be specified by either `when` or `delayInMinutes` (but not both). If `periodInMinutes` is set, the alarm will repeat every `periodInMinutes` minutes after the initial event. If neither `when` or `delayInMinutes` is set for a repeating alarm, `periodInMinutes` is used as the default for `delayInMinutes`.
 
@@ -210,7 +222,7 @@ In order to reduce the load on the user's machine, Chrome limits alarms to at mo
 ```typescript
 browser.alarms.get(
   name?: string,
-): Promise<https://developer.chrome.com/docs/extensions/reference/api/alarms#type-Alarm | undefined>
+): Promise<Alarm | undefined>
 ```
 
 Retrieves details about the specified alarm.
@@ -223,20 +235,20 @@ Retrieves details about the specified alarm.
 
 #### Returns
 
-- Promise\<[Alarm](https://developer.chrome.com/docs/extensions/reference/api/alarms#type-Alarm) \| undefined\>
+- Promise\<[Alarm](https://developer.chrome.com/docs/extensions/reference/api/alarms.md.txt#type-Alarm) \| undefined\>
   Chrome 91+ browser.\* since Chrome 148
 
 ### getAll()
 
 ```typescript
-browser.alarms.getAll(): Promise<https://developer.chrome.com/docs/extensions/reference/api/alarms#type-Alarm[]>
+browser.alarms.getAll(): Promise<Alarm[]>
 ```
 
 Gets an array of all the alarms.
 
 #### Returns
 
-- Promise\<[Alarm](https://developer.chrome.com/docs/extensions/reference/api/alarms#type-Alarm)\[\]\>
+- Promise\<[Alarm](https://developer.chrome.com/docs/extensions/reference/api/alarms.md.txt#type-Alarm)\[\]\>
   Chrome 91+ browser.\* since Chrome 148
 
 ## Events
@@ -264,6 +276,6 @@ Fired when an alarm has elapsed. Useful for event pages.
 
   <br />
 
-  - alarm [Alarm](https://developer.chrome.com/docs/extensions/reference/api/alarms#type-Alarm)
+  - alarm [Alarm](https://developer.chrome.com/docs/extensions/reference/api/alarms.md.txt#type-Alarm)
 
 <br />

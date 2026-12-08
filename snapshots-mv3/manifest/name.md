@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 The `"name"` key (required) is a short, plain text string (maximum of 75
 characters) that identifies the extension. For example:
 

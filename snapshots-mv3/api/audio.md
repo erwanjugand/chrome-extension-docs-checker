@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 > [!NOTE]
@@ -9,7 +11,7 @@
 
 ## Description
 
-The `chrome.audio` API is provided to allow users to get information about and control the audio devices attached to the system. This API is currently only available in kiosk mode for ChromeOS.
+The `browser.audio` API is provided to allow users to get information about and control the audio devices attached to the system. This API is currently only available in kiosk mode for ChromeOS.
 
 <br />
 
@@ -40,7 +42,7 @@ Chrome 59+ browser.\* since Chrome 148 ChromeOS only
 - deviceName string
 
   Device name.
-- deviceType [DeviceType](https://developer.chrome.com/docs/extensions/reference/api/audio#type-DeviceType)
+- deviceType [DeviceType](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-DeviceType)
 
   Type of the device.
 - displayName string
@@ -58,7 +60,7 @@ Chrome 59+ browser.\* since Chrome 148 ChromeOS only
 - stableDeviceId string optional
 
   The stable/persisted device id string when available.
-- streamType [StreamType](https://developer.chrome.com/docs/extensions/reference/api/audio#type-StreamType)
+- streamType [StreamType](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-StreamType)
 
   Stream type associated with this device.
 
@@ -69,7 +71,7 @@ Chrome 59+ browser.\* since Chrome 148 ChromeOS only
 - isActive boolean optional
 
   If set, only audio devices whose active state matches this value will satisfy the filter.
-- streamTypes [StreamType](https://developer.chrome.com/docs/extensions/reference/api/audio#type-StreamType)\[\] optional
+- streamTypes [StreamType](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-StreamType)\[\] optional
 
   If set, only audio devices whose stream type is included in this list will satisfy the filter.
 
@@ -143,7 +145,7 @@ Available audio device types.
 - isMuted boolean
 
   Whether or not the stream is now muted.
-- streamType [StreamType](https://developer.chrome.com/docs/extensions/reference/api/audio#type-StreamType)
+- streamType [StreamType](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-StreamType)
 
   The type of the stream for which the mute value changed. The updated mute value applies to all devices with this stream type.
 
@@ -165,20 +167,20 @@ Type of stream an audio device provides.
 ```typescript
 browser.audio.getDevices(
   filter?: DeviceFilter,
-): Promise<https://developer.chrome.com/docs/extensions/reference/api/audio#type-AudioDeviceInfo[]>
+): Promise<AudioDeviceInfo[]>
 ```
 
 Gets a list of audio devices filtered based on `filter`.
 
 #### Parameters
 
-- filter [DeviceFilter](https://developer.chrome.com/docs/extensions/reference/api/audio#type-DeviceFilter) optional
+- filter [DeviceFilter](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-DeviceFilter) optional
 
   Device properties by which to filter the list of returned audio devices. If the filter is not set or set to `{}`, returned device list will contain all available audio devices.
 
 #### Returns
 
-- Promise\<[AudioDeviceInfo](https://developer.chrome.com/docs/extensions/reference/api/audio#type-AudioDeviceInfo)\[\]\>
+- Promise\<[AudioDeviceInfo](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-AudioDeviceInfo)\[\]\>
   Chrome 116+ browser.\* since Chrome 148
 
   Reports the requested list of audio devices.
@@ -195,7 +197,7 @@ Gets the system-wide mute state for the specified stream type.
 
 #### Parameters
 
-- streamType [StreamType](https://developer.chrome.com/docs/extensions/reference/api/audio#type-StreamType)
+- streamType [StreamType](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-StreamType)
 
   Stream type for which mute state should be fetched.
 
@@ -218,7 +220,7 @@ Sets lists of active input and/or output devices.
 
 #### Parameters
 
-- ids [DeviceIdLists](https://developer.chrome.com/docs/extensions/reference/api/audio#type-DeviceIdLists)
+- ids [DeviceIdLists](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-DeviceIdLists)
 
   Specifies IDs of devices that should be active. If either the input or output list is not set, devices in that category are unaffected.
 
@@ -242,7 +244,7 @@ Sets mute state for a stream type. The mute state will apply to all audio device
 
 #### Parameters
 
-- streamType [StreamType](https://developer.chrome.com/docs/extensions/reference/api/audio#type-StreamType)
+- streamType [StreamType](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-StreamType)
 
   Stream type for which mute state should be set.
 - isMuted boolean
@@ -268,7 +270,7 @@ Sets the properties for the input or output device.
 #### Parameters
 
 - id string
-- properties [DeviceProperties](https://developer.chrome.com/docs/extensions/reference/api/audio#type-DeviceProperties)
+- properties [DeviceProperties](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-DeviceProperties)
 
 #### Returns
 
@@ -300,7 +302,7 @@ Fired when audio devices change, either new devices being added, or existing dev
 
   <br />
 
-  - devices [AudioDeviceInfo](https://developer.chrome.com/docs/extensions/reference/api/audio#type-AudioDeviceInfo)\[\]
+  - devices [AudioDeviceInfo](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-AudioDeviceInfo)\[\]
 
 ### onLevelChanged
 
@@ -325,7 +327,7 @@ Fired when sound level changes for an active audio device.
 
   <br />
 
-  - event [LevelChangedEvent](https://developer.chrome.com/docs/extensions/reference/api/audio#type-LevelChangedEvent)
+  - event [LevelChangedEvent](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-LevelChangedEvent)
 
 ### onMuteChanged
 
@@ -350,6 +352,6 @@ Fired when the mute state of the audio input or output changes. Note that mute s
 
   <br />
 
-  - event [MuteChangedEvent](https://developer.chrome.com/docs/extensions/reference/api/audio#type-MuteChangedEvent)
+  - event [MuteChangedEvent](https://developer.chrome.com/docs/extensions/reference/api/audio.md.txt#type-MuteChangedEvent)
 
 <br />

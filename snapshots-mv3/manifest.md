@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 Every extension must have a `manifest.json` file in its root directory that
 lists important information about the structure and behavior of that extension.
 This page explains the structure of extension manifests and the features they

@@ -1,29 +1,33 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-Use the `chrome.runtime` API to retrieve the service worker, return details about the manifest, and listen for and respond to events in the extension lifecycle. You can also use this API to convert the relative path of URLs to fully-qualified URLs.
+Use the `browser.runtime` API to retrieve the service worker, return details about the manifest, and listen for and respond to events in the extension lifecycle. You can also use this API to convert the relative path of URLs to fully-qualified URLs.
 
 <br />
 
 <br />
 
-Most members of this API do **not** require any permissions. This permission is needed for [`connectNative()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-connectNative), [`sendNativeMessage()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-sendNativeMessage) and [`onNativeConnect`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onConnectNative).
+Most members of this API do **not** require any permissions. This permission is needed for [`connectNative()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-connectNative), [`sendNativeMessage()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-sendNativeMessage) and [`onNativeConnect`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onConnectNative).
 
 The following example shows how to declare the `"nativeMessaging"` permission in the manifest:
 
 manifest.json:
 
-    {
-      "name": "My extension",
-      ...
-      "permissions": [
-        "nativeMessaging"
-      ],
-      ...
-    }
+```json
+{
+  "name": "My extension",
+  ...
+  "permissions": [
+    "nativeMessaging"
+  ],
+  ...
+}
+```
 
 <br />
 
@@ -34,15 +38,15 @@ can use:
 
 Message passing
 :   Your extension can communicate with different contexts within your extension and also with other extensions using these methods and events:
-    [`connect()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-connect),
-    [`onConnect`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onConnect),
-    [`onConnectExternal`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onConnectExternal),
-    [`sendMessage()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-sendMessage),
-    [`onMessage`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onMessage) and
-    [`onMessageExternal`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onMessageExternal).
+    [`connect()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-connect),
+    [`onConnect`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onConnect),
+    [`onConnectExternal`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onConnectExternal),
+    [`sendMessage()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-sendMessage),
+    [`onMessage`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onMessage) and
+    [`onMessageExternal`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onMessageExternal).
     In addition, your extension can pass messages to native applications on the user's device using
-    [`connectNative()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-connectNative) and
-    [`sendNativeMessage()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-sendNativeMessage).
+    [`connectNative()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-connectNative) and
+    [`sendNativeMessage()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-sendNativeMessage).
 
 > [!NOTE]
 > **Note:** See [Message Passing](https://developer.chrome.com/docs/extensions/mv3/messaging) for an overview of the subject.
@@ -50,35 +54,35 @@ Message passing
 Accessing extension and platform metadata
 :   These methods let you retrieve several specific pieces of metadata about the extension and the
     platform. Methods in this category include
-    [`getManifest()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-getManifest), and
-    [`getPlatformInfo()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-getPlatformInfo).
+    [`getManifest()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-getManifest), and
+    [`getPlatformInfo()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-getPlatformInfo).
 
 Managing extension lifecycle and options
 :   These properties let you perform some meta-operations on the extension, and display the options page.
     Methods and events in this category include
-    [`onInstalled`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onInstalled),
-    [`onStartup`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onStartup),
-    [`openOptionsPage()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-openOptionsPage),
-    [`reload()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-reload),
-    [`requestUpdateCheck()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-requestUpdateCheck), and
-    [`setUninstallURL()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-setUninstallURL).
+    [`onInstalled`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onInstalled),
+    [`onStartup`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onStartup),
+    [`openOptionsPage()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-openOptionsPage),
+    [`reload()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-reload),
+    [`requestUpdateCheck()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-requestUpdateCheck), and
+    [`setUninstallURL()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-setUninstallURL).
 
 Helper utilities
 :   These methods provide utility such as the conversion of internal resource representations to
     external formats. Methods in this category include
-    [`getURL()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-getURL).
+    [`getURL()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-getURL).
 
 Kiosk mode utilities
 :   These methods are available only on ChromeOS, and exist mainly to support kiosk implementations.
     Methods in this category include
-    [`restart()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-restart) and
-    [`restartAfterDelay()`\`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-restartAfterDelay).
+    [`restart()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-restart) and
+    [`restartAfterDelay()`\`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-restartAfterDelay).
 
 ### Unpacked extension behavior
 
-When an [unpacked](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) extension is [reloaded](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#reload), this is treated as an update. This means that the
-[`browser.runtime.onInstalled`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onInstalled) event will fire with the `"update"` reason. This
-includes when the extension is reloaded with [`browser.runtime.reload()`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-reload).
+When an [unpacked](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world.md.txt#load-unpacked) extension is [reloaded](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world.md.txt#reload), this is treated as an update. This means that the
+[`browser.runtime.onInstalled`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onInstalled) event will fire with the `"update"` reason. This
+includes when the extension is reloaded with [`browser.runtime.reload()`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-reload).
 
 ## Use cases
 
@@ -91,29 +95,33 @@ accessible resources](https://developer.chrome.com/docs/extensions/mv3/manifest/
 extension assets.
 
 In this example, the extension will add `logo.png` to the page that the [content
-script](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts) is being [injected](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts#functionality) into by using `runtime.getURL()` to create a
+script](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts) is being [injected](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts.md.txt#functionality) into by using `runtime.getURL()` to create a
 fully-qualified URL. But first, the asset must be declared as a web accessible resource in the manifest.
 
 manifest.json:
 
+```json
+{
+  ...
+  "web_accessible_resources": [
     {
-      ...
-      "web_accessible_resources": [
-        {
-          "resources": [ "logo.png" ],
-          "matches": [ "https://*/*" ]
-        }
-      ],
-      ...
+      "resources": [ "logo.png" ],
+      "matches": [ "https://*/*" ]
     }
+  ],
+  ...
+}
+```
 
 content.js:
 
-    { // Block used to avoid setting global variables
-      const img = document.createElement('img');
-      img.src = browser.runtime.getURL('logo.png');
-      document.body.append(img);
-    }
+```javascript
+{ // Block used to avoid setting global variables
+  const img = document.createElement('img');
+  img.src = browser.runtime.getURL('logo.png');
+  document.body.append(img);
+}
+```
 
 ### Send data from a content script to the service worker
 
@@ -128,26 +136,30 @@ to the service worker, and it responds with a copy of the user's information.
 
 content.js:
 
-    // 1. Send a message to the service worker requesting the user's data
-    browser.runtime.sendMessage('get-user-data', (response) => {
-      // 3. Got an asynchronous response with the data from the service worker
-      console.log('received user data', response);
-      initializeUI(response);
-    });
+```javascript
+// 1. Send a message to the service worker requesting the user's data
+browser.runtime.sendMessage('get-user-data', (response) => {
+  // 3. Got an asynchronous response with the data from the service worker
+  console.log('received user data', response);
+  initializeUI(response);
+});
+```
 
 service-worker.js:
 
-    // Example of a simple user data object
-    const user = {
-      username: 'demo-user'
-    };
+```javascript
+// Example of a simple user data object
+const user = {
+  username: 'demo-user'
+};
 
-    browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
-      // 2. A page requested user data, respond with a copy of `user`
-      if (message === 'get-user-data') {
-        sendResponse(user);
-      }
-    });
+browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  // 2. A page requested user data, respond with a copy of `user`
+  if (message === 'get-user-data') {
+    sendResponse(user);
+  }
+});
+```
 
 ### Gather feedback on uninstall
 
@@ -156,11 +168,13 @@ users and improve retention. The following example shows how to add this functio
 
 background.js:
 
-    browser.runtime.onInstalled.addListener(details => {
-      if (details.reason === browser.runtime.OnInstalledReason.INSTALL) {
-        browser.runtime.setUninstallURL('https://example.com/extension-survey');
-      }
-    });
+```javascript
+browser.runtime.onInstalled.addListener(details => {
+  if (details.reason === browser.runtime.OnInstalledReason.INSTALL) {
+    browser.runtime.setUninstallURL('https://example.com/extension-survey');
+  }
+});
+```
 
 ## Examples
 
@@ -179,7 +193,7 @@ A filter to match against certain extension contexts. Matching contexts must mat
 #### Properties
 
 - contextIds string\[\] optional
-- contextTypes [ContextType](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-ContextType)\[\] optional
+- contextTypes [ContextType](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-ContextType)\[\] optional
 - documentIds string\[\] optional
 - documentOrigins string\[\] optional
 - documentUrls string\[\] optional
@@ -220,7 +234,7 @@ A context hosting extension content.
 - contextId string
 
   A unique identifier for this context
-- contextType [ContextType](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-ContextType)
+- contextType [ContextType](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-ContextType)
 
   The type of context this corresponds to.
 - documentId string optional
@@ -256,7 +270,7 @@ Details about the extension load event.
 - previousVersion string optional
 
   Indicates the previous version of the extension. This is present only if 'reason' is 'update' or 'enable'. If 'reason' is 'update', this is the version of the extension before it was updated. If 'reason' is 'enable', this is the current version of the extension.
-- reason [OnLoadedReason](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-OnLoadedReason)
+- reason [OnLoadedReason](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-OnLoadedReason)
 
   The reason that this event is being dispatched.
 
@@ -388,10 +402,10 @@ An object containing information about the current platform.
 
 #### Properties
 
-- arch [PlatformArch](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-PlatformArch)
+- arch [PlatformArch](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-PlatformArch)
 
   The machine's processor architecture.
-- nacl_arch [PlatformNaclArch](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-PlatformNaclArch) optional
+- nacl_arch [PlatformNaclArch](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-PlatformNaclArch) optional
   Deprecated since Chrome 149
 
   This attribute is deprecated following complete removal of Native Client.
@@ -399,7 +413,7 @@ An object containing information about the current platform.
   <br />
 
   The native client architecture. This may be different from arch on some platforms.
-- os [PlatformOs](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-PlatformOs)
+- os [PlatformOs](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-PlatformOs)
 
   The operating system Chrome is running on.
 
@@ -459,10 +473,10 @@ An object which allows two way communication with other pages. See [Long-lived c
 
 - name string
 
-  The name of the port, as specified in the call to [`runtime.connect`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-connect).
+  The name of the port, as specified in the call to [`runtime.connect`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-connect).
 - onDisconnect Event\<functionvoidvoid\>
 
-  Fired when the port is disconnected from the other end(s). [`runtime.lastError`](https://developer.chrome.com/docs/extensions/reference/api/runtime#property-lastError) may be set if the port was disconnected by an error. If the port is closed via [disconnect](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-Port-disconnect), then this event is *only* fired on the other end. This event is fired at most once (see also [Port lifetime](https://developer.chrome.com/docs/extensions/messaging#port-lifetime)).
+  Fired when the port is disconnected from the other end(s). [`runtime.lastError`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#property-lastError) may be set if the port was disconnected by an error. If the port is closed via [disconnect](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-Port-disconnect), then this event is *only* fired on the other end. This event is fired at most once (see also [Port lifetime](https://developer.chrome.com/docs/extensions/messaging#port-lifetime)).
 
 
   The `onDisconnect.addListener` function looks like:
@@ -484,10 +498,10 @@ An object which allows two way communication with other pages. See [Long-lived c
 
     <br />
 
-    - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-Port)
+    - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-Port)
 - onMessage Event\<functionvoidvoid\>
 
-  This event is fired when [postMessage](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-Port-postMessage) is called by the other end of the port.
+  This event is fired when [postMessage](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-Port-postMessage) is called by the other end of the port.
 
 
   The `onMessage.addListener` function looks like:
@@ -510,10 +524,10 @@ An object which allows two way communication with other pages. See [Long-lived c
     <br />
 
     - message any
-    - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-Port)
-- sender [MessageSender](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-MessageSender) optional
+    - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-Port)
+- sender [MessageSender](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-MessageSender) optional
 
-  This property will **only** be present on ports passed to [onConnect](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onConnect) / [onConnectExternal](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onConnectExternal) / [onConnectNative](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onConnectExternal) listeners.
+  This property will **only** be present on ports passed to [onConnect](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onConnect) / [onConnectExternal](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onConnectExternal) / [onConnectNative](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onConnectExternal) listeners.
 - disconnect void
 
   Immediately disconnect the port. Calling `disconnect()` on an already-disconnected port has no effect. When a port is disconnected, no new events will be dispatched to this port.
@@ -603,7 +617,7 @@ Attempts to connect listeners within an extension (such as the background page),
 
 - extensionId string optional
 
-  The ID of the extension to connect to. If omitted, a connection will be attempted with your own extension. Required if sending messages from a web page for [web messaging](https://developer.chrome.com/docs/extensions/reference/manifest/externally-connectable).
+  The ID of the extension to connect to. If omitted, a connection will be attempted with your own extension. Required if sending messages from a web page for [web messaging](https://developer.chrome.com/docs/extensions/reference/manifest/externally-connectable.md.txt).
 - connectInfo object optional
   - includeTlsChannelId boolean optional
 
@@ -614,9 +628,9 @@ Attempts to connect listeners within an extension (such as the background page),
 
 #### Returns
 
-- [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-Port)
+- [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-Port)
 
-  Port through which messages can be sent and received. The port's [onDisconnect](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-Port) event is fired if the extension does not exist.
+  Port through which messages can be sent and received. The port's [onDisconnect](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-Port) event is fired if the extension does not exist.
 
 ### connectNative()
 
@@ -636,7 +650,7 @@ Connects to a native application in the host machine. This method requires the `
 
 #### Returns
 
-- [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-Port)
+- [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-Port)
 
   Port through which messages can be sent and received with the application
 
@@ -666,20 +680,20 @@ Chrome 116+ browser.\* since Chrome 148 MV3+
 ```typescript
 browser.runtime.getContexts(
   filter: ContextFilter,
-): Promise<https://developer.chrome.com/docs/extensions/reference/api/runtime#type-ExtensionContext[]>
+): Promise<ExtensionContext[]>
 ```
 
 Fetches information about active contexts associated with this extension
 
 #### Parameters
 
-- filter [ContextFilter](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-ContextFilter)
+- filter [ContextFilter](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-ContextFilter)
 
   A filter to find matching contexts. A context matches if it matches all specified fields in the filter. Any unspecified field in the filter matches all contexts.
 
 #### Returns
 
-- Promise\<[ExtensionContext](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-ExtensionContext)\[\]\>
+- Promise\<[ExtensionContext](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-ExtensionContext)\[\]\>
 
   Promise that resolves with the matching contexts, if any.
 
@@ -689,7 +703,7 @@ Fetches information about active contexts associated with this extension
 browser.runtime.getManifest(): object
 ```
 
-Returns details about the app or extension from the manifest. The object returned is a serialization of the full [manifest file](https://developer.chrome.com/docs/extensions/reference/manifest).
+Returns details about the app or extension from the manifest. The object returned is a serialization of the full [manifest file](https://developer.chrome.com/docs/extensions/reference/manifest.md.txt).
 
 #### Returns
 
@@ -715,14 +729,14 @@ Returns a DirectoryEntry for the package directory.
 ### getPlatformInfo()
 
 ```typescript
-browser.runtime.getPlatformInfo(): Promise<https://developer.chrome.com/docs/extensions/reference/api/runtime#type-PlatformInfo>
+browser.runtime.getPlatformInfo(): Promise<PlatformInfo>
 ```
 
 Returns information about the current platform.
 
 #### Returns
 
-- Promise\<[PlatformInfo](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-PlatformInfo)\>
+- Promise\<[PlatformInfo](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-PlatformInfo)\>
   Chrome 99+ browser.\* since Chrome 148
 
   Promise that resolves with information about the current platform.
@@ -773,9 +787,9 @@ browser.runtime.openOptionsPage(): Promise<void>
 
 Open your Extension's options page, if possible.
 
-The precise behavior may depend on your manifest's [`options_ui`](https://developer.chrome.com/docs/extensions/develop/ui/options-page#embedded_options) or [`options_page`](https://developer.chrome.com/docs/extensions/develop/ui/options-page#full_page) key, or what Chrome happens to support at the time. For example, the page may be opened in a new tab, within chrome://extensions, within an App, or it may just focus an open options page. It will never cause the caller page to reload.
+The precise behavior may depend on your manifest's [`options_ui`](https://developer.chrome.com/docs/extensions/develop/ui/options-page.md.txt#embedded_options) or [`options_page`](https://developer.chrome.com/docs/extensions/develop/ui/options-page.md.txt#full_page) key, or what Chrome happens to support at the time. For example, the page may be opened in a new tab, within chrome://extensions, within an App, or it may just focus an open options page. It will never cause the caller page to reload.
 
-If your Extension does not declare an options page, or Chrome failed to create one for some other reason, the callback will set [`lastError`](https://developer.chrome.com/docs/extensions/reference/api/runtime#property-lastError).
+If your Extension does not declare an options page, or Chrome failed to create one for some other reason, the callback will set [`lastError`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#property-lastError).
 
 #### Returns
 
@@ -788,7 +802,7 @@ If your Extension does not declare an options page, or Chrome failed to create o
 browser.runtime.reload(): void
 ```
 
-Reloads the app or extension. This method is not supported in kiosk mode. For kiosk mode, use chrome.runtime.restart() method.
+Reloads the app or extension. This method is not supported in kiosk mode. For kiosk mode, use browser.runtime.restart() method.
 
 ### requestUpdateCheck()
 
@@ -798,7 +812,7 @@ browser.runtime.requestUpdateCheck(): Promise<object>
 
 Requests an immediate update check be done for this app/extension.
 
-**Important** : Most extensions/apps should **not** use this method, since Chrome already does automatic checks every few hours, and you can listen for the [`runtime.onUpdateAvailable`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onUpdateAvailable) event without needing to call requestUpdateCheck.
+**Important** : Most extensions/apps should **not** use this method, since Chrome already does automatic checks every few hours, and you can listen for the [`runtime.onUpdateAvailable`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onUpdateAvailable) event without needing to call requestUpdateCheck.
 
 This method is only appropriate to call in very limited circumstances, such as if your extension talks to a backend service, and the backend service has determined that the client extension version is very far out of date and you'd like to prompt a user to update. Most other uses of requestUpdateCheck, such as calling it unconditionally based on a repeating timer, probably only serve to waste client, network, and server resources.
 
@@ -852,7 +866,7 @@ browser.runtime.sendMessage(
 ): Promise<any>
 ```
 
-Sends a single message to event listeners within your extension or a different extension/app. Similar to [`runtime.connect`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-connect) but only sends a single message, with an optional response. If sending to your extension, the [`runtime.onMessage`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onMessage) event will be fired in every frame of your extension (except for the sender's frame), or [`runtime.onMessageExternal`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onMessageExternal), if a different extension. Note that extensions cannot send messages to content scripts using this method. To send messages to content scripts, use [`tabs.sendMessage`](https://developer.chrome.com/docs/extensions/reference/tabs/#method-sendMessage).
+Sends a single message to event listeners within your extension or a different extension/app. Similar to [`runtime.connect`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-connect) but only sends a single message, with an optional response. If sending to your extension, the [`runtime.onMessage`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onMessage) event will be fired in every frame of your extension (except for the sender's frame), or [`runtime.onMessageExternal`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onMessageExternal), if a different extension. Note that extensions cannot send messages to content scripts using this method. To send messages to content scripts, use [`tabs.sendMessage`](https://developer.chrome.com/docs/extensions/reference/tabs/#method-sendMessage).
 
 #### Parameters
 
@@ -934,7 +948,7 @@ browser.runtime.onBrowserUpdateAvailable.addListener(
 )
 ```
 
-Please use [`runtime.onRestartRequired`](https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onRestartRequired).
+Please use [`runtime.onRestartRequired`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#event-onRestartRequired).
 
 <br />
 
@@ -961,7 +975,7 @@ browser.runtime.onConnect.addListener(
 )
 ```
 
-Fired when a connection is made from either an extension process or a content script (by [`runtime.connect`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-connect)).
+Fired when a connection is made from either an extension process or a content script (by [`runtime.connect`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-connect)).
 
 #### Parameters
 
@@ -976,7 +990,7 @@ Fired when a connection is made from either an extension process or a content sc
 
   <br />
 
-  - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-Port)
+  - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-Port)
 
 ### onConnectExternal
 
@@ -986,7 +1000,7 @@ browser.runtime.onConnectExternal.addListener(
 )
 ```
 
-Fired when a connection is made from another extension (by [`runtime.connect`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-connect)), or from an externally connectable web site.
+Fired when a connection is made from another extension (by [`runtime.connect`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-connect)), or from an externally connectable web site.
 
 #### Parameters
 
@@ -1001,7 +1015,7 @@ Fired when a connection is made from another extension (by [`runtime.connect`](h
 
   <br />
 
-  - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-Port)
+  - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-Port)
 
 ### onConnectNative
 
@@ -1028,7 +1042,7 @@ Fired when a connection is made from a native application. This event requires t
 
   <br />
 
-  - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-Port)
+  - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-Port)
 
 ### onEnabled
 
@@ -1080,7 +1094,7 @@ Fired when the extension is added to the set of active extensions. This can occu
 
   <br />
 
-  - details [ExtensionLoadDetails](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-ExtensionLoadDetails)
+  - details [ExtensionLoadDetails](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-ExtensionLoadDetails)
 
 ### onInstalled
 
@@ -1112,7 +1126,7 @@ Fired when the extension is first installed, when the extension is updated to a 
     - previousVersion string optional
 
       Indicates the previous version of the extension, which has just been updated. This is present only if 'reason' is 'update'.
-    - reason [OnInstalledReason](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-OnInstalledReason)
+    - reason [OnInstalledReason](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-OnInstalledReason)
 
       The reason that this event is being dispatched.
 
@@ -1124,7 +1138,7 @@ browser.runtime.onMessage.addListener(
 )
 ```
 
-Fired when a message is sent from either [`runtime.sendMessage`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-sendMessage) or [`tabs.sendMessage`](https://developer.chrome.com/docs/extensions/reference/tabs/#method-sendMessage).
+Fired when a message is sent from either [`runtime.sendMessage`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-sendMessage) or [`tabs.sendMessage`](https://developer.chrome.com/docs/extensions/reference/tabs/#method-sendMessage).
 
 #### Parameters
 
@@ -1140,7 +1154,7 @@ Fired when a message is sent from either [`runtime.sendMessage`](https://develop
   <br />
 
   - message any
-  - sender [MessageSender](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-MessageSender)
+  - sender [MessageSender](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-MessageSender)
   - sendResponse function
 
 
@@ -1165,7 +1179,7 @@ browser.runtime.onMessageExternal.addListener(
 )
 ```
 
-Fired when a message is sent from another extension (by [`runtime.sendMessage`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-sendMessage)). Cannot be used in a content script.
+Fired when a message is sent from another extension (by [`runtime.sendMessage`](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#method-sendMessage)). Cannot be used in a content script.
 
 #### Parameters
 
@@ -1181,7 +1195,7 @@ Fired when a message is sent from another extension (by [`runtime.sendMessage`](
   <br />
 
   - message any
-  - sender [MessageSender](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-MessageSender)
+  - sender [MessageSender](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-MessageSender)
   - sendResponse function
 
 
@@ -1221,7 +1235,7 @@ Fired when an app or the device that it runs on needs to be restarted. The app s
 
   <br />
 
-  - reason [OnRestartRequiredReason](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-OnRestartRequiredReason)
+  - reason [OnRestartRequiredReason](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-OnRestartRequiredReason)
 
 ### onStartup
 
@@ -1300,7 +1314,7 @@ browser.runtime.onUpdateAvailable.addListener(
 )
 ```
 
-Fired when an update is available, but isn't installed immediately because the app is currently running. If you do nothing, the update will be installed the next time the background page gets unloaded, if you want it to be installed sooner you can explicitly call chrome.runtime.reload(). If your extension is using a persistent background page, the background page of course never gets unloaded, so unless you call chrome.runtime.reload() manually in response to this event the update will not get installed until the next time Chrome itself restarts. If no handlers are listening for this event, and your extension has a persistent background page, it behaves as if chrome.runtime.reload() is called in response to this event.
+Fired when an update is available, but isn't installed immediately because the app is currently running. If you do nothing, the update will be installed the next time the background page gets unloaded, if you want it to be installed sooner you can explicitly call browser.runtime.reload(). If your extension is using a persistent background page, the background page of course never gets unloaded, so unless you call browser.runtime.reload() manually in response to this event the update will not get installed until the next time Chrome itself restarts. If no handlers are listening for this event, and your extension has a persistent background page, it behaves as if browser.runtime.reload() is called in response to this event.
 
 #### Parameters
 
@@ -1345,7 +1359,7 @@ Fired when a connection is made from a user script from this extension.
 
   <br />
 
-  - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-Port)
+  - port [Port](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-Port)
 
 ### onUserScriptMessage
 
@@ -1373,7 +1387,7 @@ Fired when a message is sent from a user script associated with the same extensi
   <br />
 
   - message any
-  - sender [MessageSender](https://developer.chrome.com/docs/extensions/reference/api/runtime#type-MessageSender)
+  - sender [MessageSender](https://developer.chrome.com/docs/extensions/reference/api/runtime.md.txt#type-MessageSender)
   - sendResponse function
 
 

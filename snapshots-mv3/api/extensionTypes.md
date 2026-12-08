@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-The `chrome.extensionTypes` API contains type declarations for Chrome extensions.
+The `browser.extensionTypes` API contains type declarations for Chrome extensions.
 
 <br />
 
@@ -53,7 +55,7 @@ Details of the CSS to remove. Either the code or the file property must be set, 
 - code string optional
 
   CSS code to remove.
-- cssOrigin [CSSOrigin](https://developer.chrome.com/docs/extensions/reference/api/extensionTypes#type-CSSOrigin) optional
+- cssOrigin [CSSOrigin](https://developer.chrome.com/docs/extensions/reference/api/extensionTypes.md.txt#type-CSSOrigin) optional
 
   The [origin](https://www.w3.org/TR/css3-cascade/#cascading-origins) of the CSS to remove. Defaults to `"author"`.
 - file string optional
@@ -125,7 +127,7 @@ Details about the format, quality, and area of an image.
 
 #### Properties
 
-- format [ImageFormat](https://developer.chrome.com/docs/extensions/reference/api/extensionTypes#type-ImageFormat) optional
+- format [ImageFormat](https://developer.chrome.com/docs/extensions/reference/api/extensionTypes.md.txt#type-ImageFormat) optional
 
   The format of the resulting image. Default is `"jpeg"`.
 - quality number optional
@@ -159,7 +161,7 @@ Details of the script or CSS to inject. Either the code or the file property mus
   JavaScript or CSS code to inject.
 
   **Warning:** Be careful using the `code` parameter. Incorrect use of it may open your extension to [cross site scripting](https://en.wikipedia.org/wiki/Cross-site_scripting) attacks
-- cssOrigin [CSSOrigin](https://developer.chrome.com/docs/extensions/reference/api/extensionTypes#type-CSSOrigin) optional
+- cssOrigin [CSSOrigin](https://developer.chrome.com/docs/extensions/reference/api/extensionTypes.md.txt#type-CSSOrigin) optional
   Chrome 66+ browser.\* since Chrome 148
 
   The [origin](https://www.w3.org/TR/css3-cascade/#cascading-origins) of the CSS to inject. This may only be specified for CSS, not JavaScript. Defaults to `"author"`.
@@ -173,7 +175,7 @@ Details of the script or CSS to inject. Either the code or the file property mus
 - matchAboutBlank boolean optional
 
   If matchAboutBlank is true, then the code is also injected in about:blank and about:srcdoc frames if your extension has access to its parent document. Code cannot be inserted in top-level about:-frames. By default it is `false`.
-- runAt [RunAt](https://developer.chrome.com/docs/extensions/reference/api/extensionTypes#type-RunAt) optional
+- runAt [RunAt](https://developer.chrome.com/docs/extensions/reference/api/extensionTypes.md.txt#type-RunAt) optional
 
   The soonest that the JavaScript or CSS will be injected into the tab. Defaults to "document_idle".
 

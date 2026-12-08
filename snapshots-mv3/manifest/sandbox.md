@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 Defines a collection of extension pages that are to be served in a sandboxed unique origin. The
 Content Security Policy used by an extension's sandboxed pages is specified in the
 [`"content_security_policy"`](https://developer.chrome.com/docs/extensions/reference/manifest/content_security_policy) key.

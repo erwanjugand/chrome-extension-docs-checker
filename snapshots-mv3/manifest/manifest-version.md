@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 An integer specifying the version of the manifest file format your package requires. This key is required. For example:
 
 ```json

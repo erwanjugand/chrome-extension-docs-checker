@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-The `chrome.system.memory` API.
+The `browser.system.memory` API.
 
 <br />
 
@@ -40,14 +42,14 @@ The `chrome.system.memory` API.
 ### getInfo()
 
 ```typescript
-browser.system.memory.getInfo(): Promise<https://developer.chrome.com/docs/extensions/reference/api/system/memory#type-MemoryInfo>
+browser.system.memory.getInfo(): Promise<MemoryInfo>
 ```
 
 Get physical memory information.
 
 #### Returns
 
-- Promise\<[MemoryInfo](https://developer.chrome.com/docs/extensions/reference/api/system/memory#type-MemoryInfo)\>
+- Promise\<[MemoryInfo](https://developer.chrome.com/docs/extensions/reference/api/system/memory.md.txt#type-MemoryInfo)\>
   Chrome 91+ browser.\* since Chrome 148
 
 <br />

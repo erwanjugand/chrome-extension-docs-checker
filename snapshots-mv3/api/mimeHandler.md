@@ -6,7 +6,7 @@
 
 ## Description
 
-Use the `chrome.mimeHandler` API to handle MIME type streams in third-party extensions.
+Use the `browser.mimeHandler` API to handle MIME type streams in third-party extensions.
 
 <br />
 

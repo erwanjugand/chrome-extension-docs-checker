@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 The `cross_origin_opener_policy` manifest key lets extensions specify a value for the
 [Cross-Origin-Opener-Policy](https://developer.mozilla.org/docs/Web/HTTP/Headers/Cross-Origin-Opener-Policy) (COOP) response header for requests to the extension's
 origin. This includes the extension's service worker, popup, options page, tabs that are open to an extension resource, etc.

@@ -1,10 +1,12 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/api/llms.txt
+
 <br />
 
 <br />
 
 ## Description
 
-Use the `chrome.power` API to override the system's power management features.
+Use the `browser.power` API to override the system's power management features.
 
 <br />
 
@@ -25,7 +27,7 @@ Use the `chrome.power` API to override the system's power management features.
 By default, operating systems dim the screen when users are inactive and eventually suspend the
 system. With the power API, an app or extension can keep the system awake.
 
-Using this API, you can specify the [Level](https://developer.chrome.com/docs/extensions/reference/api/power#type-Level) to which power management is disabled. The `"system"`
+Using this API, you can specify the [Level](https://developer.chrome.com/docs/extensions/reference/api/power.md.txt#type-Level) to which power management is disabled. The `"system"`
 level keeps the system active, but allows the screen to be dimmed or turned off. For example, a
 communication app can continue to receive messages while the screen is off. The `"display"` level
 keeps the screen and system active. E-book and presentation apps, for example, can keep the screen
@@ -88,6 +90,6 @@ Requests that power management be temporarily disabled. `level` describes the de
 
 #### Parameters
 
-- level [Level](https://developer.chrome.com/docs/extensions/reference/api/power#type-Level)
+- level [Level](https://developer.chrome.com/docs/extensions/reference/api/power.md.txt#type-Level)
 
 <br />

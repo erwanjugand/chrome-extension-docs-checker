@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 > [!CAUTION]
 > **Caution:** The Chrome Web Store does not allow the submission of shared modules.
 

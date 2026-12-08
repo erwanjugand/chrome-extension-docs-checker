@@ -1,3 +1,5 @@
+> Documentation index: https://developer.chrome.com/docs/extensions/reference/manifest/llms.txt
+
 An optional Manifest key enabling the use of the [`input.ime` API](https://developer.chrome.com/docs/extensions/reference/api/input/ime.md.txt) (Input Method Editor) for use with ChromeOS. This allows your extension to handle keystrokes, set the composition, and open assistive windows. Developers must also declare the `"input"` permission in the extension's `"permissions"` array.
 The key accepts an array of objects: `name`, `id`, `language`, `layouts`, `input_view`, and `options_page` (Refer to the table below).
 
